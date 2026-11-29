@@ -209,6 +209,67 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 #pe2Wrap{display:flex;justify-content:center;margin:12px 0 6px}#pe2C{touch-action:none;border-radius:6px;max-width:100%;cursor:crosshair}
 #sd{width:min(92vw,400px)}#sd select,#sd input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit}
 #vPrice .c{user-select:auto;-webkit-user-select:auto}
+
+/* --- pills with count underneath, search always at the far right --- */
+#colbar .chips,#mbar .chips,#schips{flex-wrap:nowrap}
+#stypes{flex-wrap:wrap}
+.chip.cc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;padding:5px 12px;min-width:50px}
+.chip.cc .chip-count{display:block;margin:0;font-size:11px;font-weight:400;opacity:.85}
+.msel{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 14px;min-width:80px;max-width:120px;flex-shrink:0;cursor:pointer;font-size:13px}
+.msel.selected{background:var(--red);color:#fff;border-color:var(--red)}
+.msel .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msel .chip-count{display:block;font-size:11px;font-weight:400;opacity:.85}
+.msel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0;font-size:16px;appearance:none;-webkit-appearance:none}
+#sbtn,#mbtn,#sbtn2{margin-left:auto}
+@media(max-width:700px){.msel{min-width:68px;padding:5px 9px}.chip.cc{padding:5px 9px;min-width:44px}}
+/* --- card picker: same full cards as the collection, scrolls --- */
+#pickGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:max-content;align-content:start;align-items:start;gap:10px;max-height:none;flex:1 1 0;min-height:0;overflow-y:auto}
+@media(max-width:700px){#pickGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}}
+#pickGrid .c{flex:none;width:100%}
+#pickGrid .ph{display:block;position:relative;width:100%;height:auto;aspect-ratio:55/85;background:linear-gradient(135deg,#e11d3f33,#00000022)}
+#pickGrid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcap{padding:4px 5px 5px;font-size:11px;line-height:1.2}.pcap b{display:block;font-weight:650;word-break:break-word}.pcap span{color:var(--red);font-size:10px}
+/* --- page number, names, overview --- */
+.pgin{width:60px;padding:5px 6px;border-radius:99px;text-align:center;font-size:16px;display:inline-block;-moz-appearance:textfield}
+.pgin::-webkit-outer-spin-button,.pgin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pgn{display:inline-flex;align-items:center;gap:6px}
+.pgname{text-align:center;font-size:13px;color:var(--mute);cursor:pointer;margin:0 0 8px}
+.bvbar #bvp{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pgs{width:min(96vw,720px);height:88vh;max-height:88vh;padding:14px;overflow:hidden}
+#pgs[open]{display:flex;flex-direction:column;gap:8px}
+#pgs .search{margin:0}
+.pgsgo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+#pgsGrid{flex:1 1 0;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:max-content;gap:10px;align-content:start;align-items:start;overscroll-behavior:contain;padding:2px 2px 24px}
+.pgt{position:relative;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:5px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.pgt.cur{border-color:var(--red)}.pgt.lift{opacity:.3}.pgt.tgt{outline:3px solid var(--red);outline-offset:-3px}
+.pgm{display:grid;gap:2px;pointer-events:none}
+.pgm>i{display:block;position:relative;overflow:hidden;aspect-ratio:55/85;background:var(--bg);border-radius:2px;font-style:normal}
+.pgm>i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pgl{font-size:11px;margin-top:4px;line-height:1.2;display:flex;gap:4px;align-items:baseline;pointer-events:none}.pgl b{color:var(--red)}.pgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+
+.bname{cursor:default}
+#bvbook{display:none;align-items:stretch;justify-content:center;perspective:1600px;max-width:100%}
+.bvs{position:relative;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0003}
+.bvs.L{padding:10px 30px 10px 10px;border-radius:12px 4px 4px 12px}
+.bvs.R{padding:10px 10px 10px 30px;border-radius:4px 12px 12px 4px}
+.bvs::before{content:"";position:absolute;top:6%;bottom:6%;width:14px;background:radial-gradient(circle,var(--bg) 4px,#9ca3af 5px 6.5px,transparent 7.5px) 0 0/14px 25%}
+.bvs.L::before{right:7px}.bvs.R::before{left:7px}
+@media(max-width:600px){.bvs.L{padding:6px 18px 6px 6px}.bvs.R{padding:6px 6px 6px 18px}.bvs::before{width:10px;background-size:10px 25%}.bvs.L::before{right:4px}.bvs.R::before{left:4px}}
+#bvpageL,#bvpageR{gap:5px;margin:0 auto}
+.fOut{animation:fOut .23s ease-in forwards;transform-origin:left center}.fIn{animation:fIn .23s ease-out;transform-origin:right center}
+.bOut{animation:bOut .23s ease-in forwards;transform-origin:right center}.bIn{animation:bIn .23s ease-out;transform-origin:left center}
+@keyframes fOut{to{transform:rotateY(-90deg);opacity:.2}}@keyframes fIn{from{transform:rotateY(90deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes bOut{to{transform:rotateY(90deg);opacity:.2}}@keyframes bIn{from{transform:rotateY(-90deg);opacity:.2}to{transform:none;opacity:1}}
+.bkIn{animation:bkIn .3s ease-out}.bkOut{animation:bkOut .26s ease-in forwards}
+@keyframes bkIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}@keyframes bkOut{to{opacity:0;transform:scale(.96)}}
+.cvp .cvin{align-self:flex-end;width:100%;padding:0 14% 9% 18%}.cvp .cve{position:absolute;top:6%;right:13%;line-height:1}
+.cvp .cvn,.cvp .cvs,.cvp .cve{text-shadow:0 1px 4px #000a}
+
+.cvimg{position:absolute;left:9%;right:0;top:0;bottom:0;background-size:cover;background-position:center}
+.cvin{position:relative;z-index:2}
+.cvp .cvn,.cvp .cvs{text-shadow:0 1px 4px #000c}
+.cv .sp{background:var(--sc,#000);opacity:var(--so,.27);box-shadow:none}
+.cv::after{background:var(--sc,#000);opacity:var(--so,.27);width:7px}
 </style>
 </head>
 <body>
@@ -254,9 +315,16 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 <div id="vBinders" style="display:none"></div>
 <div id="vSell" style="display:none"></div>
 <div id="vPrice" style="display:none"></div>
-<div id="bv"><div class="bvbar"><button class="chip" id="bvx" type="button">✕ Close</button><span id="bvp" class="sub"></span></div><div class="bvmain"><div id="bvstage"><div id="bvcover"></div><div id="bvsheet"><div id="bvpage" class="bg"></div></div></div></div><div class="bnav"><button class="chip" id="bvprev" type="button">‹ Prev</button><button class="chip" id="bvnext" type="button">Next ›</button></div></div>
-<dialog id="cov"><div class="ph2"><h3>Binder cover</h3><button class="x2" id="covX" aria-label="Close">✕</button></div><div id="covPrev" class="bt" style="width:150px;margin:12px auto;font-size:13px"></div><div class="sw" id="covSw"></div><label>Custom colour</label><input type="color" id="covC"><label>Emoji</label><input id="covE" class="emo" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="Choose emoji"><button id="covEc" type="button" class="chip" style="margin-top:8px">Reset to default</button><div class="row"><button id="covOk" class="pri" type="button">Done</button></div></dialog>
+<div id="bv"><div class="bvbar"><button class="chip" id="bvx" type="button">✕ Close</button><span id="bvp" class="sub"></span><button class="chip" id="bvpg" type="button">☰ Pages</button></div><div class="bvmain"><div id="bvstage"><div id="bvcover"></div><div id="bvbook"><div class="bvs L" id="bvL"><div id="bvpageL" class="bg"></div></div><div class="bvs R" id="bvR"><div id="bvpageR" class="bg"></div></div></div></div></div><div class="bnav"><button class="chip" id="bvprev" type="button">‹ Prev</button><button class="chip" id="bvnext" type="button">Next ›</button></div></div>
+<dialog id="cov"><div class="ph2"><h3>Binder cover</h3><button class="x2" id="covX" aria-label="Close">✕</button></div><div id="covPrev" class="bt" style="width:150px;margin:12px auto;font-size:13px"></div>
+<label>Name</label><input id="covN" autocomplete="off" placeholder="Binder name">
+<label>Cover photo</label><input id="covF" type="file" accept="image/*" hidden><label class="chip" for="covF" style="display:inline-block">📷 Choose photo</label> <button id="covEdit" class="chip" type="button" style="display:none">✂️ Edit</button> <button id="covRm" class="chip" type="button" style="display:none">Remove</button>
+<label>Colour</label><div class="sw" id="covSw"></div><label>Custom colour</label><input type="color" id="covC">
+<label>Spine &amp; strap colour</label><div class="sw" id="covSS"></div><input type="color" id="covSC" style="margin-top:8px">
+<label>Spine &amp; strap opacity <span id="covSOv"></span></label><input type="range" id="covSO" min="0" max="100" step="5">
+<div class="row"><button id="covCx" type="button">Cancel</button><button id="covOk" class="pri" type="button">Done</button></div></dialog>
 <dialog id="lay"><div class="ph2"><h3>Choose a layout</h3><button class="x2" id="layX" aria-label="Close">✕</button></div><div class="lays" id="layGrid" style="justify-content:center;margin-top:16px"></div></dialog>
+<dialog id="pgs"><div class="ph2"><h3>Pages</h3><button class="x2" id="pgsX" aria-label="Close">✕</button></div><input id="pgsQ" class="search" type="search" placeholder="🔍 Search cards on a page (e.g. karma)…" autocomplete="off" autocapitalize="none"><div class="pgsgo"><span>Go to page</span><input id="pgsN" class="pgin" type="number" inputmode="numeric" min="1"><button class="chip" id="pgsGo" type="button">Go</button></div><div class="sub" id="pgsInfo"></div><div id="pgsGrid"></div></dialog>
 <dialog id="pick"><div class="ph2"><h3>Choose a card</h3><button class="x2" id="pickX" aria-label="Close">✕</button></div><input id="pickQ" class="search" type="search" placeholder="🔍 Search member, unit, OT8 or title…" autocomplete="off"><div class="pf"><select id="pickM" class="member-select" style="max-width:150px"></select><button class="chip on" data-ps="all" type="button">All</button><button class="chip" data-ps="have" type="button">Have</button><button class="chip" data-ps="otw" type="button">OTW</button><button class="chip" data-ps="want" type="button">Want</button><button id="pickPh" type="button" class="chip">＋ Placeholder</button><button id="pickRm" type="button" class="chip" style="display:none">Remove</button></div><div class="sub" id="pickN"></div><div id="pickGrid" class="grid"></div></dialog>
 
 <dialog id="phd"><div class="ph2"><h3>Placeholder</h3><button class="x2" id="phX" aria-label="Close">✕</button></div>
@@ -265,7 +333,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 <label>Text</label><textarea id="phT" rows="2" placeholder="Type something…"></textarea>
 <label>Background colour</label><div class="sw" id="phSw"></div>
 <label>Text colour</label><div class="sw" id="phTc"></div>
-<label>Photo (optional)</label><input id="phF" type="file" accept="image/*" hidden><label class="chip" for="phF" style="display:inline-block">📷 Choose file</label> <span class="sub" id="phFN">No file chosen</span><button id="phRmImg" class="chip" type="button" style="margin-top:8px;display:none">Remove photo</button>
+<label>Photo (optional)</label><input id="phF" type="file" accept="image/*" hidden><label class="chip" for="phF" style="display:inline-block">📷 Choose file</label> <span class="sub" id="phFN">No file chosen</span><button id="phEdit" class="chip" type="button" style="margin-top:8px;display:none">✂️ Edit photo</button> <button id="phRmImg" class="chip" type="button" style="margin-top:8px;display:none">Remove photo</button>
 <div class="row"><button id="phCx" type="button">Cancel</button><button class="pri" id="phOk" type="button">Save</button></div>
 </dialog>
 <dialog id="pe"><div class="ph2"><h3>Edit photo</h3><button class="x2" id="peX" aria-label="Close">✕</button></div>
@@ -323,7 +391,9 @@ let db,items=[],filterMember="All",filterStatus="All",editId=null,tmpImg="",tmpS
 const $=id=>document.getElementById(id),grid=$("grid");
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=u=>{u=(u||"").trim();if(!u)return"";return /^https?:\/\//i.test(u)?u:"https://"+u};
-const weight=i=>i.member==="OT8"?0:1;
+const weight=i=>(i.noCalc||i.member==="OT8")?0:1;
+const cn=l=>l.filter(a=>!a.noCalc).length;
+const cs=l=>l.filter(x=>!x.it.noCalc).length;
 const count=arr=>arr.reduce((n,i)=>n+weight(i),0);
 const grp=i=>i.owned?2:i.otw?1:0;
 
@@ -420,11 +490,12 @@ function render(){
  $("pg").style.width=(tot?own/tot*100:0)+"%";
  $("st").textContent=own+" of "+tot+" owned"+(otw?" · "+otw+" on the way":"");
  $("pc").textContent=tot?Math.round(own/tot*100)+"%":"";
- const memberOptions=MEMBERS.map(m=>`<option value="${esc(m)}" ${filterMember===m?"selected":""}>${esc(m)} (${m==="OT8"?getMemberItems(m).length:count(getMemberItems(m))})</option>`).join("")+KEYWORDS.map(k=>`<option value="kw:${esc(k)}" ${filterMember==="kw:"+k?"selected":""}>${esc(k)} (${count(getMemberItems("kw:"+k))})</option>`).join("");
+ const memberOptions=MEMBERS.map(m=>`<option value="${esc(m)}" ${filterMember===m?"selected":""}>${esc(m)} · ${m==="OT8"?getMemberItems(m).length:count(getMemberItems(m))}</option>`).join("")+KEYWORDS.map(k=>`<option value="kw:${esc(k)}" ${filterMember==="kw:"+k?"selected":""}>${esc(k)} · ${count(getMemberItems("kw:"+k))}</option>`).join("");
+ const selN=filterMember==="All"?tot:(filterMember==="OT8"?getMemberItems("OT8").length:count(getMemberItems(filterMember))),selL=filterMember==="All"?"All":(kwOf(filterMember)||filterMember);
  $("chips").innerHTML=`
- <select id="memberFilter" class="member-select ${filterMember!=="All"?"selected":""}">
- <option value="All" ${filterMember==="All"?"selected":""}>All (${tot})</option>${memberOptions}</select>
- ${(()=>{const bW=`<button class="chip ${filterStatus==="WTB"?"on":""}" data-status="WTB">WTB <span class="chip-count">${cWtb}</span></button>`,bO=`<button class="chip ${filterStatus==="OTW"?"on":""}" data-status="OTW">OTW <span class="chip-count">${cOtw}</span></button>`,bH=`<button class="chip ${filterStatus==="HAVE"?"on":""}" data-status="HAVE">HAVE <span class="chip-count">${cOwn}</span></button>`;return bW+bO+bH})()}<button class="chip ${(searchOpen||query)?"on":""}" id="sbtn" type="button" aria-label="Search">🔍</button>`;
+ <div class="msel ${filterMember!=="All"?"selected":""}"><span class="ml">${esc(selL)}</span><span class="chip-count">${selN}</span><select id="memberFilter" aria-label="Member filter">
+ <option value="All" ${filterMember==="All"?"selected":""}>All · ${tot}</option>${memberOptions}</select></div>
+ ${(()=>{const bW=`<button class="chip cc ${filterStatus==="WTB"?"on":""}" data-status="WTB">WTB <span class="chip-count">${cWtb}</span></button>`,bO=`<button class="chip cc ${filterStatus==="OTW"?"on":""}" data-status="OTW">OTW <span class="chip-count">${cOtw}</span></button>`,bH=`<button class="chip cc ${filterStatus==="HAVE"?"on":""}" data-status="HAVE">HAVE <span class="chip-count">${cOwn}</span></button>`;return bW+bO+bH})()}<button class="chip ${(searchOpen||query)?"on":""}" id="sbtn" type="button" aria-label="Search">🔍</button>`;
  $("memberFilter").onchange=e=>{filterMember=e.target.value;render()};
  $("sbtn").onclick=()=>{searchOpen=!searchOpen;$("qw").style.display=searchOpen?"block":"none";if(!searchOpen&&query){query="";$("q").value="";$("qx").style.display="none";render();setHdr();return}$("sbtn").classList.toggle("on",searchOpen||!!query);if(searchOpen)$("q").focus();setHdr()};
  $("chips").querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{const next=b.dataset.status;filterStatus=filterStatus===next?"All":next;render()});
@@ -867,16 +938,16 @@ function renderBinders(){
    (binders.length?'<div class="shelf">'+binders.map(x=>{
     const tot=x.pages.reduce((n,p)=>n+nSlots(p.layout),0);
     const fill=x.pages.reduce((n,p)=>n+p.slots.slice(0,nSlots(p.layout)).filter(id=>id&&(isPh(id)||cardById(id))).length,0);
-    return `<div data-bid="${x.id}"><div class="bt">${coverHTML(x)}</div><div class="sub" style="text-align:center">${fill}/${tot} pockets</div></div>`}).join("")+"</div>"
+    return `<div data-bid="${x.id}"><div class="bt">${coverHTML(x)}</div><div style="text-align:center;font-weight:700;font-size:14px;margin-top:6px;word-break:break-word">${esc(x.name)}</div><div class="sub" style="text-align:center">${x.pages.length} page${x.pages.length>1?"s":""} · ${fill}/${tot} pockets</div></div>`}).join("")+"</div>"
    :`<div class="empty">No binders yet 📘<br>Tap “＋ New binder” to make your first one.</div>`);
   return;
  }
  bPage=Math.max(0,Math.min(bPage,b.pages.length-1));
  const pg=b.pages[bPage],[c,r]=LAY[pg.layout],n=c*r;
- el.innerHTML=`<div class="bhead"><button class="chip" data-b="back" type="button">‹ Binders</button><b class="bname" data-b="rename">${esc(b.name)} ✏️</b><button class="chip" data-b="del" type="button">🗑</button></div>
- <div class="bnav"><button class="chip" data-b="prev" type="button" ${bPage?"":"disabled"}>‹</button><span>Page ${bPage+1} / ${b.pages.length}</span><button class="chip" data-b="next" type="button" ${bPage<b.pages.length-1?"":"disabled"}>›</button>
+ el.innerHTML=`<div class="bhead"><button class="chip" data-b="back" type="button">‹ Binders</button><b class="bname">${esc(b.name)}</b><button class="chip" data-b="del" type="button">🗑</button></div>
+ <div class="bnav"><button class="chip" data-b="prev" type="button" ${bPage?"":"disabled"}>‹</button><span class="pgn">Page <input class="pgin" id="pgJump" type="number" inputmode="numeric" min="1" max="${b.pages.length}" value="${bPage+1}"> / ${b.pages.length}</span><button class="chip" data-b="next" type="button" ${bPage<b.pages.length-1?"":"disabled"}>›</button>
 </div>
- <div class="lrow"><div class="pgbtns"><button class="chip" data-b="addp" type="button">＋ Add page</button><button class="chip" data-b="delp" type="button">Delete page</button></div></div>
+ <div class="lrow"><div class="pgbtns"><button class="chip" data-b="pages" type="button">☰ Pages</button><button class="chip" data-b="addp" type="button">＋ Add page</button><button class="chip" data-b="delp" type="button">Delete page</button></div></div>
  <div class="bsheet"><div class="bg" style="grid-template-columns:repeat(${c},minmax(0,1fr));max-width:${Math.max(c*150,170)}px;margin-inline:auto">`+
  pg.slots.slice(0,n).map((id,i)=>{if(isPh(id))return `<button class="pk" data-slot="${i}" type="button">${phHTML(id)}</button>`;const it=id&&cardById(id);return `<button class="pk ${it&&!it.owned?"miss":""}" data-slot="${i}" type="button">${it?thumb(it):`<span class="pl">＋</span>`}</button>`}).join("")+
 `</div></div>`;
@@ -901,9 +972,11 @@ $("vBinders").onclick=e=>{
  else if(a==="prev"){bPage--;renderBinders()}
  else if(a==="next"){bPage++;renderBinders()}
  else if(a==="addp"){openLay()}
+ else if(a==="pages"){openPgs("edit")}
  else if(a==="delp"){if(b.pages.length<2){alert("A binder needs at least one page.");return}if(confirm("Delete this page?")){b.pages.splice(bPage,1);saveBinders()}}
 };
 $("vBinders").onchange=e=>{
+ if(e.target.id==="pgJump"){const v=parseInt(e.target.value,10);if(v>=1)bPage=v-1;renderBinders();return}
  if(e.target.id!=="bLay")return;
  const b=binders.find(x=>x.id===bId),pg=b.pages[bPage];
  pg.layout=e.target.value;while(pg.slots.length<nSlots(pg.layout))pg.slots.push(null);
@@ -912,65 +985,109 @@ $("vBinders").onchange=e=>{
 const PRESET=["#e11d3f","#7c3aed","#2563eb","#0d9488","#16a34a","#f59e0b","#ec4899","#111827","#f5f0e6","#9ca3af"];
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 function coverHTML(b){
- const c=b.color||PRESET[0],ink=lum(c)>.62?"#1a1214":"#fff",n=b.pages.length;
- return `<div class="cv" style="--cc:${c};color:${ink}"><i class="sp"></i><div class="cvin"><div class="cve">${esc(b.emoji||"📘")}</div><div class="cvn">${esc(b.name)}</div><div class="cvs">${n} page${n>1?"s":""}</div></div></div>`;
+ const c=b.color||PRESET[0],ph=!!b.img,sc=b.stripColor||"#000000",so=b.stripOp!=null?b.stripOp:(ph?1:.27);
+ return `<div class="cv ${ph?"cvp":""}" style="--cc:${c};--sc:${sc};--so:${so}">${ph?`<div class="cvimg" style="background-image:url('${b.img}')"></div>`:""}<i class="sp"></i></div>`;
 }
-let covC="",covE="";
+let covC="",covNm="",covI="",covSrc="",covSnap="",covSC="#000000",covSOu=null;
+const STRIPS=["#000000","#111827","#ffffff","#f5f0e6","#e11d3f","#7c3aed","#2563eb","#0d9488","#f59e0b","#ec4899"];
+const covOp=()=>covSOu!==null?covSOu:(covI?1:.27);
+const covState=()=>JSON.stringify([covNm,covC,covI,covSC,covSOu]);
 function covDraw(){
  const b=binders.find(x=>x.id===bId);
- $("covPrev").innerHTML=coverHTML({...b,color:covC,emoji:covE});
+ $("covPrev").innerHTML=coverHTML({...b,color:covC,img:covI,stripColor:covSC,stripOp:covOp()});
+ $("covSC").value=covSC;$("covSO").value=Math.round(covOp()*100);$("covSOv").textContent=Math.round(covOp()*100)+"%";
+ $("covSS").innerHTML=STRIPS.map(c=>`<button type="button" data-s="${c}" class="${c===covSC?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("");
  $("covC").value=covC;
  $("covSw").innerHTML=PRESET.map(c=>`<button type="button" data-c="${c}" class="${c===covC?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("");
+ $("covEdit").style.display=$("covRm").style.display=covI?"inline-block":"none";
 }
-function openCov(){const b=binders.find(x=>x.id===bId);covC=b.color||PRESET[0];covE=b.emoji||"";$("covE").value=covE;covDraw();$("cov").showModal()}
+function openCov(){const b=binders.find(x=>x.id===bId);covC=b.color||PRESET[0];covNm=b.name;covI=b.img||"";covSrc="";covSC=b.stripColor||"#000000";covSOu=b.stripOp!=null?b.stripOp:null;$("covN").value=covNm;$("covF").value="";covDraw();$("cov").showModal();covSnap=covState()}
+$("covN").oninput=e=>{covNm=e.target.value;covDraw()};
 $("covSw").onclick=e=>{const c=e.target.closest("[data-c]");if(c){covC=c.dataset.c;covDraw()}};
 $("covC").oninput=e=>{covC=e.target.value;covDraw()};
-$("covE").oninput=e=>{
- let g;try{g=[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(e.target.value)].map(x=>x.segment)}catch(_){g=Array.from(e.target.value)}
- covE=g.length?g[g.length-1]:"";
- if(covE&&!/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|\d\uFE0F?\u20E3/u.test(covE))covE="";
- e.target.value=covE;covDraw();
+$("covSS").onclick=e=>{const c=e.target.closest("[data-s]");if(c){covSC=c.dataset.s;covDraw()}};
+$("covSC").oninput=e=>{covSC=e.target.value;covDraw()};
+$("covSO").oninput=e=>{covSOu=+e.target.value/100;covDraw()};
+$("covF").onchange=e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{
+  const s1=Math.min(1,480/im.width),c1=document.createElement("canvas");c1.width=Math.round(im.width*s1);c1.height=Math.round(im.height*s1);c1.getContext("2d").drawImage(im,0,0,c1.width,c1.height);covI=c1.toDataURL("image/jpeg",.8);
+  const s2=Math.min(1,1400/Math.max(im.width,im.height)),c2=document.createElement("canvas");c2.width=Math.round(im.width*s2);c2.height=Math.round(im.height*s2);c2.getContext("2d").drawImage(im,0,0,c2.width,c2.height);covSrc=c2.toDataURL("image/jpeg",.9);
+  covDraw();
+ };im.src=r.result};r.readAsDataURL(f);
 };
-$("covEc").onclick=()=>{covE="";$("covE").value="";covDraw()};
-$("covX").onclick=()=>$("cov").close();
-$("covOk").onclick=()=>{const b=binders.find(x=>x.id===bId);b.color=covC;b.emoji=covE.trim();$("cov").close();saveBinders()};
+$("covEdit").onclick=()=>openPE(covSrc||covI,url=>{covI=url;covDraw()});
+$("covRm").onclick=()=>{covI="";covSrc="";$("covF").value="";covDraw()};
+function covClose(){if(covState()!==covSnap&&!confirm("Discard your changes to this cover?"))return;$("cov").close()}
+$("covX").onclick=$("covCx").onclick=covClose;
+$("cov").addEventListener("cancel",e=>{if(covState()!==covSnap&&!confirm("Discard your changes to this cover?"))e.preventDefault()});
+$("covOk").onclick=()=>{const b=binders.find(x=>x.id===bId);b.name=covNm.trim()||b.name;b.color=covC;delete b.emoji;b.stripColor=covSC;if(covSOu!==null)b.stripOp=covSOu;else delete b.stripOp;if(covI)b.img=covI;else delete b.img;$("cov").close();saveBinders()};
 
-/* view mode */
-let vS=0,vBusy=false;
+/* view mode (open book: left + right page) */
+let vS=0,vBusy=false,tapLast=0,tapStreak=0,pend=0;
 const nPages=()=>binders.find(x=>x.id===bId).pages.length;
-function openView(){vS=0;vBusy=false;$("bv").classList.add("on");drawView()}
+const nSp=()=>Math.ceil((nPages()+1)/2);
+function openView(){vS=0;vBusy=false;pend=0;$("bv").classList.add("on");drawView()}
 function closeView(){$("bv").classList.remove("on");renderBinders()}
+function bvFill(el,pg){
+ if(!pg){el.innerHTML="";return}
+ const c=LAY[pg.layout][0],n=nSlots(pg.layout);
+ el.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;
+ el.innerHTML=pg.slots.slice(0,n).map(id=>{if(isPh(id))return `<div class="vp">${phHTML(id)}</div>`;const it=id&&cardById(id);return `<div class="vp" ${it?`data-vid="${it.id}"`:""}>${it?(it.img?`<img src="${it.img}" alt="">`:`<div class="no">🃏</div>`):""}</div>`}).join("");
+}
 function drawView(){
  const b=binders.find(x=>x.id===bId);if(!b)return closeView();
  const closed=vS===0;
- $("bvcover").style.display=closed?"block":"none";$("bvsheet").style.display=closed?"none":"block";
+ $("bvcover").style.display=closed?"block":"none";$("bvbook").style.display=closed?"none":"flex";
  $("bvprev").style.visibility=closed?"hidden":"visible";
- $("bvnext").textContent=closed?"Open ›":vS>=nPages()?"Close ✕":"Next ›";
- if(closed){$("bvcover").innerHTML=coverHTML(b);$("bvp").textContent="Tap the cover to open";return}
- bPage=vS-1;
- const pg=b.pages[vS-1],[c,r]=LAY[pg.layout],n=c*r,el=$("bvpage");
- $("bvp").textContent="Page "+vS+" / "+nPages();
- el.style.gridTemplateColumns=`repeat(${c},minmax(0,1fr))`;
- el.style.width=`min(calc(100vw - 74px), calc((100dvh - 215px) * ${(c*55)/(r*85)}))`;
- el.innerHTML=pg.slots.slice(0,n).map(id=>{if(isPh(id))return `<div class="vp">${phHTML(id)}</div>`;const it=id&&cardById(id);return `<div class="vp" ${it?`data-vid="${it.id}"`:""}>${it?(it.img?`<img src="${it.img}" alt="">`:`<div class="no">🃏</div>`):""}</div>`}).join("");
+ $("bvnext").textContent=closed?"Open ›":vS>=nSp()?"Close ✕":"Next ›";
+ if(closed){$("bvcover").innerHTML=coverHTML(b);$("bvp").textContent=b.name+" · tap the cover to open";return}
+ const li=2*vS-3,pl=b.pages[li]||null,pr=b.pages[li+1]||null;bPage=Math.max(0,pr?li+1:li);
+ const rat=p=>{const [c,r]=LAY[p.layout];return(c*55)/(r*85)},rL=pl?rat(pl):rat(pr),rR=pr?rat(pr):rL;
+ const small=innerWidth<=600,padS=small?2*(24+2):2*(40+2),AW=Math.min(innerWidth-24,1300),AH=Math.max(120,innerHeight-215);
+ const h=Math.max(60,Math.min(AH,(AW-padS)/(rL+rR)));
+ bvFill($("bvpageL"),pl);bvFill($("bvpageR"),pr);
+ $("bvpageL").style.width=Math.floor(h*rL)+"px";$("bvpageR").style.width=Math.floor(h*rR)+"px";
+ $("bvp").innerHTML=`Page <input class="pgin" id="bvJump" type="number" inputmode="numeric" min="1" max="${nPages()}" value="${Math.max(li,0)+1}">${(pl&&pr)?"–"+(li+2):""} / ${nPages()}`;
 }
-const anim=(el,cls,ms)=>new Promise(r=>{el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);r()},ms)});
+const anim=(el,cls,ms)=>new Promise(r=>{el.style.animationDuration=ms+"ms";el.classList.add(cls);setTimeout(()=>{el.classList.remove(cls);el.style.animationDuration="";r()},ms)});
 async function go(to){
- if(vBusy||to<0||to>nPages())return;vBusy=true;const from=vS;
+ if(vBusy||to<0||to>nSp())return;vBusy=true;const from=vS;
  try{
-  if(from===0){await anim($("bvcover"),"coOpen",560);vS=to;drawView();await anim($("bvsheet"),"inF",290)}
-  else if(to===0){await anim($("bvsheet"),"outB",270);vS=0;drawView();await anim($("bvcover"),"coClose",490)}
-  else{const f=to>from;await anim($("bvsheet"),f?"outF":"outB",290);vS=to;drawView();await anim($("bvsheet"),f?"inF":"inB",290)}
+  if(from===0){await anim($("bvcover"),"coOpen",560);vS=to;drawView();await anim($("bvbook"),"bkIn",300)}
+  else if(to===0){await anim($("bvbook"),"bkOut",260);vS=0;drawView();await anim($("bvcover"),"coClose",490)}
  }finally{vBusy=false}
 }
-const vNext=()=>go(vS>=nPages()?0:vS+1),vPrev=()=>go(vS-1);
+/* animated page turn; tapping faster = turning faster, and extra taps while busy just jump */
+async function goS(dir){
+ const now=Date.now();tapStreak=(now-tapLast<650)?tapStreak+1:0;tapLast=now;
+ if(vBusy){pend+=dir;return}
+ const to=vS+dir;if(to<1||to>nSp())return;
+ const ms=tapStreak>=2?70:tapStreak===1?130:230;
+ vBusy=true;
+ try{
+  const A=dir>0?$("bvR"):$("bvL"),B=dir>0?$("bvL"):$("bvR");
+  await anim(A,dir>0?"fOut":"bOut",ms);vS=to;drawView();await anim(B,dir>0?"fIn":"bIn",ms);
+ }finally{vBusy=false}
+ if(pend){const p=pend;pend=0;vS=clamp(vS+p,1,nSp());drawView()}
+}
+/* buttons / keys: instant */
+const vNext=()=>{if(vBusy)return;if(vS===0)go(1);else if(vS>=nSp())go(0);else{vS++;drawView()}};
+const vPrev=()=>{if(vBusy)return;if(vS===1)go(0);else if(vS>1){vS--;drawView()}};
 $("bvprev").onclick=vPrev;$("bvnext").onclick=vNext;$("bvx").onclick=closeView;
 $("bvcover").onclick=()=>go(1);
-$("bvpage").onclick=e=>{const c=e.target.closest("[data-vid]");if(c)openLb(cardById(c.dataset.vid))};
+$("bvbook").onclick=e=>{const c=e.target.closest("[data-vid]");if(c)openLb(cardById(c.dataset.vid))};
+/* tap beside the book: right = forward, left = back (animated) */
+$("bv").addEventListener("click",e=>{
+ if(vS===0||e.target.closest(".bvs,.bvbar,.bnav,button,input,dialog"))return;
+ const r=$("bvbook").getBoundingClientRect();
+ if(e.clientX>=r.left+r.width/2){if(vS<nSp())goS(1)}else{if(vS>1)goS(-1);else go(0)}
+});
 let tx=null;
 $("bv").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-$("bv").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){if(d<0)vNext();else if(vS>0)vPrev()}},{passive:true});
-document.addEventListener("keydown",e=>{if(!$("bv").classList.contains("on")||$("lb").classList.contains("on"))return;if(e.key==="ArrowRight"||e.key==="Enter")vNext();else if(e.key==="ArrowLeft"&&vS>0)vPrev();else if(e.key==="Escape")closeView()});
+$("bv").addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){if(d<0){if(vS===0)go(1);else if(vS<nSp())goS(1);else go(0)}else if(vS===1)go(0);else if(vS>1)goS(-1)}},{passive:true});
+document.addEventListener("keydown",e=>{if(!$("bv").classList.contains("on")||$("lb").classList.contains("on")||(e.target&&e.target.tagName==="INPUT"))return;if(e.key==="ArrowRight"||e.key==="Enter")vNext();else if(e.key==="ArrowLeft"&&vS>0)vPrev();else if(e.key==="Escape")closeView()});
+window.addEventListener("resize",()=>{if($("bv").classList.contains("on")&&vS>0)drawView()});
 function openPick(i){
  pickCtx=i;$("pickQ").value="";pickM="All";pickS="all";
  $("pickM").innerHTML=["All",...MEMBERS].map(m=>`<option value="${esc(m)}">${m==="All"?"All members":esc(m)}</option>`).join("");
@@ -988,7 +1105,7 @@ function fillPick(){
  const used=new Set(b.pages.flatMap(p=>p.slots.slice(0,nSlots(p.layout))));
  const list=items.filter(it=>(pickM==="All"||it.member===pickM)&&(pickS==="all"||(it.owned?"have":it.otw?"otw":"want")===pickS)&&q.every(t=>norm2(it.name+" "+it.member+" "+(it.notes||"")).includes(t)));
  $("pickN").textContent=list.length+" of "+items.length+" cards";
- $("pickGrid").innerHTML=list.length?list.map(it=>`<div class="c" data-pid="${it.id}" title="${esc(it.name+" · "+it.member)}" role="button" tabindex="0"><div class="ph">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" draggable="false">`:`<div class="no">🃏</div>`}${used.has(it.id)?`<span class="ok2">✓</span>`:""}</div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">No cards found</div>`;
+ $("pickGrid").innerHTML=list.length?list.map(it=>`<div class="c" data-pid="${it.id}" title="${esc(it.name+" · "+it.member)}" role="button" tabindex="0"><div class="ph">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" draggable="false">`:`<div class="no">🃏</div>`}${used.has(it.id)?`<span class="ok2">✓</span>`:""}</div><div class="pcap"><b>${esc(it.name)}</b><span>${esc(it.member)}</span></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">No cards found</div>`;
 }
 function putSlot(v){const b=binders.find(x=>x.id===bId);b.pages[bPage].slots[pickCtx]=v;$("pick").close();saveBinders()}
 $("pickQ").oninput=fillPick;
@@ -1035,7 +1152,7 @@ function swHTML(list,cur,k){
  return list.map(c=>`<button type="button" data-${k}="${c}" class="${c===cur?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("")+
   `<div class="swp ${custom?"on":""}" style="--cc:${HEX.test(cur)?cur:"#888888"}"><input type="color" data-${k}pick value="${HEX.test(cur)?cur:"#888888"}" aria-label="Custom colour"></div>`;
 }
-let phS=null;
+let phS=null,phSrc="";
 function phApply(){
  const t=$("phPrev").querySelector(".pht"),h=$("phH");
  if(!t){h.style.display="none";return}
@@ -1047,7 +1164,7 @@ function phRender(){$("phPrev").innerHTML=phHTML(phS);phApply()}
 function phDraw(){
  $("phSw").innerHTML=swHTML(PRESET,phS.color,"c");
  $("phTc").innerHTML=swHTML(PH_TC,phS.tc,"t");
- $("phRmImg").style.display=phS.img?"inline-block":"none";
+ $("phRmImg").style.display=$("phEdit").style.display=phS.img?"inline-block":"none";
  phRender();
 }
 function openPh(){
@@ -1056,7 +1173,7 @@ function openPh(){
  if(!phS.id)phS.id=uid();
  const q=phXYF(phS);phS.x=q.x;phS.y=q.y;phS.fs=q.fs;delete phS.pos;delete phS.sz;
  if(!phS.tc)phS.tc="#ffffff";
- $("phT").value=phS.text||"";$("phF").value="";fileName("phF");
+ $("phT").value=phS.text||"";$("phF").value="";fileName("phF");phSrc="";
  $("phd").showModal();phDraw();
 }
 $("pickPh").onclick=openPh;
@@ -1072,13 +1189,16 @@ function phCustom(e,k,prop,box){
 }
 $("phSw").addEventListener("input",e=>phCustom(e,"c","color",$("phSw")));
 $("phTc").addEventListener("input",e=>phCustom(e,"t","tc",$("phTc")));
-$("phRmImg").onclick=()=>{phS.img="";$("phF").value="";fileName("phF");phDraw()};
+$("phEdit").onclick=()=>openPE(phSrc||phS.img,url=>{phS.img=url;phDraw()});
+$("phRmImg").onclick=()=>{phS.img="";phSrc="";$("phF").value="";fileName("phF");phDraw()};
 $("phF").onchange=e=>{
  const f=e.target.files[0];if(!f)return;
  const r=new FileReader();
  r.onload=()=>{const im=new Image();im.onload=()=>{
   const sc=Math.min(1,420/im.width),c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;
-  c.getContext("2d").drawImage(im,0,0,c.width,c.height);phS.img=c.toDataURL("image/jpeg",.78);phDraw();
+  c.getContext("2d").drawImage(im,0,0,c.width,c.height);phS.img=c.toDataURL("image/jpeg",.78);
+  {const s2=Math.min(1,1400/Math.max(im.width,im.height)),c2=document.createElement("canvas");c2.width=Math.round(im.width*s2);c2.height=Math.round(im.height*s2);c2.getContext("2d").drawImage(im,0,0,c2.width,c2.height);phSrc=c2.toDataURL("image/jpeg",.9)}
+  phDraw();
  };im.src=r.result};
  r.readAsDataURL(f);
 };
@@ -1167,8 +1287,9 @@ function peDraw(cv,W,H){
 }
 function peRedraw(){peDraw(peC(),440,680)}
 function peSync(){$("peZ").value=Math.round(pe.z*100);$("peR").value=pe.fine}
-async function openPE(){
- const src=tmpSrc||tmpImg;if(!src)return;
+let peCb=null;
+async function openPE(src0,cb){
+ const src=src0||tmpSrc||tmpImg;if(!src)return;peCb=cb||null;
  let obj=null;
  try{
   let url=src;
@@ -1180,7 +1301,7 @@ async function openPE(){
  }catch(e){console.error(e);alert("Could not load this photo for editing. Try choosing the file again.")}
  finally{if(obj)setTimeout(()=>URL.revokeObjectURL(obj),1500)}
 }
-$("pEdit").onclick=openPE;
+$("pEdit").onclick=()=>openPE();
 $("peZ").oninput=e=>{pe.z=clamp(e.target.value/100,.3,5);peRedraw()};
 $("peR").oninput=e=>{pe.fine=+e.target.value;peRedraw()};
 $("peL").onclick=()=>{pe.q=(pe.q+3)%4;peRedraw()};
@@ -1207,8 +1328,8 @@ peC().addEventListener("wheel",e=>{if(!pe)return;e.preventDefault();pe.z=clamp(p
 $("peX").onclick=$("peCx").onclick=()=>$("pe").close();
 $("peOk").onclick=()=>{
  const out=document.createElement("canvas");out.width=480;out.height=742;peDraw(out,480,742);
- tmpImg=out.toDataURL("image/jpeg",.85);
- $("pv").src=tmpImg;$("pv").style.display="block";$("pEdit").style.display="inline-block";
+ const url=out.toDataURL("image/jpeg",.85);
+ if(peCb){const cb=peCb;peCb=null;cb(url)}else{tmpImg=url;$("pv").src=tmpImg;$("pv").style.display="block";$("pEdit").style.display="inline-block"}
  $("pe").close();
 };
 function setHdr(){const r=document.documentElement.style,t=document.querySelector(".top"),v=document.querySelector(".views");r.setProperty("--hh",t.offsetHeight+"px");r.setProperty("--vh",v.offsetHeight+"px")}
@@ -1256,7 +1377,8 @@ function renderPrice(){
  const word=pType==="PC"?"PC"+(n===1?"":"'s"):pType==="Merch"?"merch":"item"+(n===1?"":"s");
  $("pTot").innerHTML=n+" "+word+" · "+fmtP(sum)+(pType==="All"&&pcs.length&&als.length?`<br><span style="font-size:11px">PC ${fmtP(netOf(pcs))} · Merch ${fmtP(netOf(als))}</span>`:"");
  {const all=[...items,...albums],spent=all.reduce((t,x)=>t+(typeof x.price==="number"&&!x.noCalc?x.price:0),0),got=all.reduce((t,x)=>t+(x.sell==="sold"&&typeof x.soldPrice==="number"&&!x.noCalc?x.soldPrice:0),0),net=Math.round((spent-got)*100)/100;
-  $("pNet").innerHTML=`Net spent (all PC + merch): <span style="color:var(--ink)">${fmtP(net)}</span> <span style="font-weight:400">· ${fmtP(spent)} paid − ${fmtP(got)} received</span>`}
+  $("pNet").innerHTML=`Net spent (all PC + merch): <span style="color:var(--ink)">${fmtP(net)}</span> <span style="font-weight:400">
+  <br>${fmtP(spent)} paid − ${fmtP(got)} received</span>`}
  const none=items.some(i=>typeof i.price==="number")||albums.some(i=>typeof i.price==="number");
  $("pList").innerHTML=list.length?list.map(({it,k})=>{
   const tag=it.sell==="sold"?`<span class="tag sd">SOLD</span>`:it.owned?`<span class="tag hv">HAVE</span>`:it.otw?`<span class="tag ot">OTW</span>`:`<span class="tag buy">WTB</span>`;
@@ -1275,13 +1397,13 @@ const firstAct=l=>l.findIndex(x=>x.owned||x.otw);
 function putFront(l,it){const p=firstAct(l);if(p<0)l.push(it);else l.splice(p,0,it);return l}
 function renderMerch(){
  const el=$("vMerch");
- const live=albums.filter(a=>a.sell!=="sold"),tot=live.length,own=live.filter(a=>a.owned).length,otw=live.filter(a=>a.otw).length;
+ const live=albums.filter(a=>a.sell!=="sold"),tot=cn(live),own=cn(live.filter(a=>a.owned)),otw=cn(live.filter(a=>a.otw));
  $("mpg").style.width=(tot?own/tot*100:0)+"%";
  $("mst").textContent=own+" of "+tot+" owned"+(otw?" · "+otw+" on the way":"");
  $("mpc").textContent=tot?Math.round(own/tot*100)+"%":"";
  const base=live.filter(a=>searchMatch(a,mQ));
- const cO=base.filter(a=>a.owned).length,cT=base.filter(a=>a.otw).length,cW=base.length-cO-cT;
- const ch=(k,l,n)=>`<button class="chip ${aSt===k?"on":""}" data-ms="${k}" type="button">${l} <span class="chip-count">${n}</span></button>`;
+ const cO=cn(base.filter(a=>a.owned)),cT=cn(base.filter(a=>a.otw)),cW=cn(base.filter(a=>!a.owned&&!a.otw));
+ const ch=(k,l,n)=>`<button class="chip cc ${aSt===k?"on":""}" data-ms="${k}" type="button">${l} <span class="chip-count">${n}</span></button>`;
  $("mchips").innerHTML=ch("WTB","WTB",cW)+ch("OTW","OTW",cT)+ch("HAVE","HAVE",cO)+`<button class="chip ${(mOpen||mQ)?"on":""}" id="mbtn" type="button" aria-label="Search">🔍</button>`;
  $("mchips").querySelectorAll("[data-ms]").forEach(b=>b.onclick=()=>{aSt=aSt===b.dataset.ms?"All":b.dataset.ms;renderMerch()});
  $("mbtn").onclick=()=>{mOpen=!mOpen;$("mqw").style.display=mOpen?"block":"none";if(!mOpen&&mQ){mQ="";$("mq").value="";$("mqx").style.display="none";renderMerch();setHdr();return}$("mbtn").classList.toggle("on",mOpen||!!mQ);if(mOpen)$("mq").focus();setHdr()};
@@ -1328,13 +1450,13 @@ function renderSell(){
  const all=[...have,...wts,...sold];
  const recv=sold.reduce((t,x)=>t+(typeof x.it.soldPrice==="number"?x.it.soldPrice:0),0);
  const withP=sold.filter(x=>profitOf(x.it)!==null),prof=withP.reduce((t,x)=>t+profitOf(x.it),0),noP=sold.length-withP.length;
- $("spg").style.width=((sold.length+wts.length)?sold.length/(sold.length+wts.length)*100:0)+"%";
- $("sst").textContent=sold.length+" sold · "+wts.length+" to sell"+(noP?" · "+noP+" without paid price":"");
+ $("spg").style.width=((cs(sold)+cs(wts))?cs(sold)/(cs(sold)+cs(wts))*100:0)+"%";
+ $("sst").textContent=cs(sold)+" sold · "+cs(wts)+" to sell"+(noP?" · "+noP+" without paid price":"");
  $("spc").innerHTML=sold.length?`Profit <span class="${prof>=0?"plus":"min"}">${sgn(prof)}</span> · Received ${fmtP(recv)}`:"";
  const fm=x=>(x.k==="alb"||sMem==="All"||x.it.member===sMem)&&searchMatch(x.it,sQ);
  const bH=have.filter(fm),bW=wts.filter(fm),bS=sold.filter(fm);
- const ch=(k,l,n)=>`<button class="chip ${sSt===k?"on":""}" data-ss="${k}" type="button">${l} <span class="chip-count">${n}</span></button>`;
- $("schips").innerHTML=`<select id="sMem" class="member-select ${sMem!=="All"?"selected":""}"><option value="All" ${sMem==="All"?"selected":""}>All (${all.length})</option>${MEMBERS.map(m=>`<option value="${esc(m)}" ${sMem===m?"selected":""}>${esc(m)} (${all.filter(x=>x.k==="pc"&&x.it.member===m).length})</option>`).join("")}</select>`+ch("HAVE","HAVE",bH.length)+ch("WTS","WTS",bW.length)+ch("SOLD","SOLD",bS.length)+`<button class="chip ${(sOpen||sQ)?"on":""}" id="sbtn2" type="button" aria-label="Search">🔍</button>`;
+ const ch=(k,l,n)=>`<button class="chip cc ${sSt===k?"on":""}" data-ss="${k}" type="button">${l} <span class="chip-count">${n}</span></button>`;
+ $("schips").innerHTML=`<div class="msel ${sMem!=="All"?"selected":""}"><span class="ml">${esc(sMem)}</span><span class="chip-count">${sMem==="All"?cs(all):cs(all.filter(x=>x.k==="pc"&&x.it.member===sMem))}</span><select id="sMem" aria-label="Member filter"><option value="All" ${sMem==="All"?"selected":""}>All · ${cs(all)}</option>${MEMBERS.map(m=>`<option value="${esc(m)}" ${sMem===m?"selected":""}>${esc(m)} · ${cs(all.filter(x=>x.k==="pc"&&x.it.member===m))}</option>`).join("")}</select></div>`+ch("HAVE","HAVE",cs(bH))+ch("WTS","WTS",cs(bW))+ch("SOLD","SOLD",cs(bS))+`<button class="chip ${(sOpen||sQ)?"on":""}" id="sbtn2" type="button" aria-label="Search">🔍</button>`;
  $("sMem").onchange=e=>{sMem=e.target.value;renderSell()};
  $("schips").querySelectorAll("[data-ss]").forEach(b=>b.onclick=()=>{sSt=sSt===b.dataset.ss?"All":b.dataset.ss;renderSell()});
  $("sbtn2").onclick=()=>{sOpen=!sOpen;$("sqw").style.display=sOpen?"block":"none";if(!sOpen&&sQ){sQ="";$("sq").value="";$("sqx").style.display="none";renderSell();setHdr();return}$("sbtn2").classList.toggle("on",sOpen||!!sQ);if(sOpen)$("sq").focus();setHdr()};
@@ -1496,6 +1618,102 @@ $("pe2Ok").onclick=()=>{
  $("pv2").src=tmpImg2;$("pv2").style.display="block";$("pEdit2").style.display=$("pRm2").style.display="inline-block";
  $("pe2").close();
 };
+
+/* ===== PAGES: jump, names, search, reorder ===== */
+const curBinder=()=>binders.find(x=>x.id===bId);
+const pgText=pg=>norm2([...pg.slots.slice(0,nSlots(pg.layout)).map(id=>{if(isPh(id))return id.text||"";const it=id&&cardById(id);return it?(it.name+" "+it.member+" "+(it.notes||"")):""})].join(" "));
+let pgsMode="edit",pd=null,pdTimer=null,justPD=false;
+function gotoPage(i){
+ const b=curBinder();if(!b)return;i=clamp(i,0,b.pages.length-1);bPage=i;
+ if($("bv").classList.contains("on")){vS=Math.floor((i+1)/2)+1;drawView()}else renderBinders();
+}
+function pgsFill(){
+ const b=curBinder();if(!b)return;
+ const toks=norm2($("pgsQ").value).split(/\s+/).filter(Boolean);
+ const curA=pgsMode==="view"?(vS>0?2*vS-3:-1):bPage,curB=pgsMode==="view"&&vS>0?curA+1:curA;
+ const list=b.pages.map((pg,i)=>({pg,i})).filter(({pg})=>{if(!toks.length)return true;const h=pgText(pg);return toks.every(t=>h.includes(t))});
+ $("pgsInfo").textContent=toks.length?list.length+" of "+b.pages.length+" pages match":b.pages.length+" pages · tap to open · hold & drag to reorder";
+ $("pgsN").max=b.pages.length;
+ $("pgsGrid").innerHTML=list.length?list.map(({pg,i})=>{
+  const [c,r]=LAY[pg.layout],n=c*r;
+  const cells=pg.slots.slice(0,n).map(id=>{if(isPh(id))return `<i>${phHTML(id)}</i>`;const it=id&&cardById(id);return `<i>${it&&it.img?`<img src="${it.img}" alt="" loading="lazy" draggable="false">`:""}</i>`}).join("");
+  return `<div class="pgt ${(i===curA||i===curB)?"cur":""}" data-p="${i}"><div class="pgm" style="grid-template-columns:repeat(${c},minmax(0,1fr));${c===1?"width:62%;margin:0 auto":""}">${cells}</div><div class="pgl"><b>${i+1}</b></div></div>`;
+ }).join(""):`<div class="empty" style="grid-column:1/-1">No pages found 🥺</div>`;
+}
+function openPgs(mode){
+ pgsMode=mode;$("pgsQ").value="";$("pgsN").value="";pgsFill();$("pgs").showModal();
+ const c=$("pgsGrid").querySelector(".pgt.cur");if(c)c.scrollIntoView({block:"center"});
+}
+$("pgsQ").oninput=pgsFill;
+$("pgsX").onclick=()=>$("pgs").close();
+$("pgs").addEventListener("click",e=>{if(e.target===$("pgs"))$("pgs").close()});
+function pgsGo(){const b=curBinder(),v=parseInt($("pgsN").value,10);if(b&&v>=1&&v<=b.pages.length){$("pgs").close();gotoPage(v-1)}}
+$("pgsGo").onclick=pgsGo;
+$("pgsN").addEventListener("keydown",e=>{if(e.key==="Enter")pgsGo()});
+$("pgsGrid").onclick=e=>{if(justPD)return;const t=e.target.closest(".pgt");if(t){$("pgs").close();gotoPage(+t.dataset.p)}};
+$("bvpg").onclick=()=>openPgs("view");
+$("bvp").addEventListener("change",e=>{if(e.target.id==="bvJump"){const v=parseInt(e.target.value,10);if(v>=1)gotoPage(v-1);else drawView()}});
+$("bvp").addEventListener("keydown",e=>{if(e.target.id==="bvJump"&&e.key==="Enter")e.target.blur()});
+$("vBinders").addEventListener("keydown",e=>{if(e.target.id==="pgJump"&&e.key==="Enter")e.target.blur()});
+document.addEventListener("focusin",e=>{if(e.target.classList&&e.target.classList.contains("pgin"))try{e.target.select()}catch(_){}});
+async function movePage(i,j){
+ const b=curBinder();if(!b||i===j)return;
+ const cur=pgsMode==="view"?b.pages[Math.max(0,2*vS-3)]:b.pages[bPage];
+ const [p]=b.pages.splice(i,1);b.pages.splice(j,0,p);
+ const k=b.pages.indexOf(cur);if(k>=0){bPage=k;if(pgsMode==="view"&&vS>0)vS=Math.floor((k+1)/2)+1}
+ await saveBinders();
+ if($("bv").classList.contains("on"))drawView();
+ pgsFill();
+}
+const pdTarget=(x,y)=>{const u=document.elementFromPoint(x,y),t=u&&u.closest&&u.closest(".pgt");return t&&$("pgsGrid").contains(t)?t:null};
+const pdClear=()=>document.querySelectorAll("#pgsGrid .pgt.tgt").forEach(n=>n.classList.remove("tgt"));
+const pdPlace=()=>{if(pd&&pd.ghost)pd.ghost.style.transform=`translate(${pd.x-pd.gx}px,${pd.y-pd.gy}px) scale(1.06)`};
+$("pgsGrid").addEventListener("pointerdown",e=>{
+ if(e.button>0)return;const el=e.target.closest(".pgt");if(!el)return;
+ const r=el.getBoundingClientRect();
+ pd={el,i:+el.dataset.p,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,gx:e.clientX-r.left,gy:e.clientY-r.top,w:r.width,h:r.height,on:false,ghost:null};
+ clearTimeout(pdTimer);
+ pdTimer=setTimeout(()=>{
+  if(!pd)return;pd.on=true;
+  const g=pd.el.cloneNode(true);g.classList.remove("cur");
+  g.style.cssText="position:fixed;left:0;top:0;width:"+pd.w+"px;margin:0;z-index:300;pointer-events:none;opacity:.92;box-shadow:0 14px 34px #0008;transition:none";
+  $("pgs").appendChild(g);pd.ghost=g;pd.el.classList.add("lift");
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(_){}
+  pdPlace();
+ },400);
+});
+window.addEventListener("pointermove",e=>{
+ if(!pd)return;pd.x=e.clientX;pd.y=e.clientY;
+ if(pd.on){
+  pdPlace();pdClear();
+  const t=pdTarget(pd.x,pd.y);if(t&&+t.dataset.p!==pd.i)t.classList.add("tgt");
+  const gr=$("pgsGrid").getBoundingClientRect();
+  if(pd.y<gr.top+50)$("pgsGrid").scrollTop-=12;else if(pd.y>gr.bottom-50)$("pgsGrid").scrollTop+=12;
+ }else if(Math.hypot(pd.x-pd.x0,pd.y-pd.y0)>8){clearTimeout(pdTimer);pd=null}
+});
+async function pdEnd(e){
+ clearTimeout(pdTimer);if(!pd)return;
+ const d=pd;pd=null;if(!d.on)return;
+ const t=e.type==="pointerup"?pdTarget(d.x,d.y):null,j=t?+t.dataset.p:-1;
+ if(d.ghost)d.ghost.remove();pdClear();d.el.classList.remove("lift");
+ justPD=true;setTimeout(()=>{justPD=false},150);
+ if(j>=0&&j!==d.i)await movePage(d.i,j);
+}
+window.addEventListener("pointerup",pdEnd);window.addEventListener("pointercancel",pdEnd);
+document.addEventListener("touchmove",e=>{if(pd&&pd.on)e.preventDefault()},{passive:false});
+$("pgsGrid").addEventListener("contextmenu",e=>{if(e.target.closest(".pgt"))e.preventDefault()});
+
+/* ===== confirm before throwing away changes ===== */
+let dlgSnap="",phSnap="";
+const dlgState=()=>JSON.stringify([$("fn").value,$("fm").value,$("fl").value,$("fnote").value,$("fp").value,$("fpx").checked,tmpImg,tmpImg2]);
+{const _od=openDlg;openDlg=function(id,k){_od(id,k);dlgSnap=dlgState()}}
+function dlgClose(){if(dlgState()!==dlgSnap&&!confirm("Discard your changes?"))return;$("dlg").close()}
+$("cx").onclick=dlgClose;
+$("dlg").addEventListener("cancel",e=>{if(dlgState()!==dlgSnap&&!confirm("Discard your changes?"))e.preventDefault()});
+{const _op=openPh;openPh=function(){_op();phSnap=JSON.stringify(phS)};$("pickPh").onclick=openPh}
+const phClose=()=>{if(JSON.stringify(phS)!==phSnap&&!confirm("Discard your changes?"))return;$("phd").close()};
+$("phX").onclick=$("phCx").onclick=phClose;
+$("phd").addEventListener("cancel",e=>{if(JSON.stringify(phS)!==phSnap&&!confirm("Discard your changes?"))e.preventDefault()});
 
 /* Startup */
 (async()=>{
