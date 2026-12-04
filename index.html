@@ -675,17 +675,19 @@ $("sv").onclick=async()=>{
 
 /* ===== MARKET (public page, only linked from this app) ===== */
 /* Put the URL of your hosted market.html here (e.g. "https://yourname.github.io/market.html"). Leave empty to be asked once. */
-const MARKET_URL="";
+const MARKET_URL="https://sweet-muffin-bb5ce1.netlify.app/market.html";
 /* ONLY this account sees the Market button + "Copy market link" and publishes a market page. Put YOUR login e-mail here. Empty = nobody sees it. */
 const MARKET_OWNER_EMAIL="lizadebeule@icloud.com";
 const isMarketOwner=()=>!!(currentUser&&MARKET_OWNER_EMAIL&&String(currentUser.email||"").toLowerCase()===MARKET_OWNER_EMAIL.toLowerCase());
 function updateMarketUI(){const b=$("hMarket");if(b)b.style.display=isMarketOwner()?"inline-flex":"none";const c=$("sCopy");if(c)c.style.display=isMarketOwner()?"":"none";if(typeof setHdr==="function")setHdr()}
 function marketLink(){
  if(!currentUser){alert("Log in first (👤 top right) so your market page knows whose items to show.");return null}
- let base=MARKET_URL||lsGet("skz-market-base")||"";
+ let saved=lsGet("skz-market-base")||"";if(!/^https?:\/\/[^\/]+\./i.test(saved)){saved="";lsDel("skz-market-base")}
+ let base=MARKET_URL||saved;
  if(!base){
   base=(prompt("Where is your market page hosted? Paste the URL of market.html:")||"").trim();
   if(!base)return null;
+  if(/^file:/i.test(base)||!/\./.test(base)){alert("That is not a web link. Use the online address, like https://yoursite.netlify.app/market.html");return null}
   if(!/^https?:\/\//i.test(base))base="https://"+base;
   lsSet("skz-market-base",base);
  }
