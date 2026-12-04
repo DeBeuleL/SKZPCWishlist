@@ -143,7 +143,7 @@ input[type=color]{height:44px;padding:3px}
 @keyframes outF{to{transform:rotateY(-80deg);opacity:0}}@keyframes inF{from{transform:rotateY(80deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes outB{to{transform:rotateY(80deg);opacity:0}}@keyframes inB{from{transform:rotateY(-80deg);opacity:0}to{transform:none;opacity:1}}
 .hb em{font-style:normal}
-#hCover{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#hCover,#hMarket{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 @media(max-width:600px){.hb{width:38px;height:38px;padding:0;border-radius:50%;align-items:center;justify-content:center}.hb:not([style*="none"]){display:inline-flex!important}.hb em{display:none}}
 .emo{font-size:34px;text-align:center;padding:8px}
 .top-r{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -273,7 +273,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><h1>SKZ <span>PC</span> Wishlist</h1><div class="top-r"><button class="fab hb" id="hCover" type="button" style="display:none" title="Cover">🎨<em> Cover</em></button><button class="fab hb" id="hView" type="button" style="display:none" title="View binder">👁<em> View binder</em></button><button class="fab hb" id="hVid" type="button" style="display:none" title="Download binder">⬇️<em> Download</em></button><button class="fab hb" id="hMarket" type="button" title="Open my market page" style="display:none">🛍️<em> Market</em></button><button class="fab" id="add">＋ New PC</button><button class="pfp" id="pfp" aria-label="Account and sync"><span id="pfpt">👤</span><i class="dot"></i></button></div></div></header>
+<header class="top"><div class="top-in"><h1>SKZ <span>PC</span> Wishlist</h1><div class="top-r"><button class="fab hb" id="hCover" type="button" style="display:none" title="Cover">🎨<em> Cover</em></button><button class="fab hb" id="hView" type="button" style="display:none" title="View binder">👁<em> View binder</em></button><button class="fab hb" id="hVid" type="button" style="display:none" title="Download binder">⬇️<em> Download</em></button><button class="fab hb" id="hMarket" type="button" title="Open my market page" style="display:none">🛍️<em> Market</em></button><button class="fab" id="add">＋ New</button><button class="pfp" id="pfp" aria-label="Account and sync"><span id="pfpt">👤</span><i class="dot"></i></button></div></div></header>
 <dialog id="acct"><button class="x" id="acctX" aria-label="Close">✕</button>
 <section class="sync-panel" aria-label="Account and sync">
  <div class="sync-title">☁️ Account &amp; sync</div>
@@ -512,7 +512,7 @@ function render(){
  $("sbtn").onclick=()=>{searchOpen=!searchOpen;$("qw").style.display=searchOpen?"block":"none";if(!searchOpen&&query){query="";$("q").value="";$("qx").style.display="none";render();setHdr();return}$("sbtn").classList.toggle("on",searchOpen||!!query);if(searchOpen)$("q").focus();setHdr()};
  $("chips").querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{const next=b.dataset.status;filterStatus=filterStatus===next?"All":next;render()});
  const vis=getVisibleItems();
- if(!vis.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1">${query?"No results for “"+esc(query)+"” 🥺":"Nothing here yet 🥺<br>Tap “＋ New PC” to add your first one."}</div>`;return}
+ if(!vis.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1">${query?"No results for “"+esc(query)+"” 🥺":"Nothing here yet 🥺<br>Tap “＋ New” to add your first one."}</div>`;return}
  grid.innerHTML=vis.map(it=>{
   const rank=items.indexOf(it)+1;
   const tag=it.owned?`<span class="tag hv">HAVE</span>`:it.otw?`<span class="tag ot">OTW</span>`:it.link?`<a class="tag buy lk" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">buy</a>`:`<span class="tag buy">buy</span>`;
@@ -1165,7 +1165,7 @@ $("pickX").onclick=()=>$("pick").close();
 $("pick").addEventListener("click",e=>{if(e.target===$("pick"))$("pick").close()});
 
 function syncHdr(){
- $("views").classList.toggle("nb",["binders","merch","sell"].includes(curView));$("views").classList.toggle("vm",curView==="merch");$("views").classList.toggle("vs",curView==="sell");$("views").classList.toggle("vwl",curView==="price");setHdr();$("add").textContent=curView==="merch"?"＋ New album":"＋ New PC";
+ $("views").classList.toggle("nb",["binders","merch","sell"].includes(curView));$("views").classList.toggle("vm",curView==="merch");$("views").classList.toggle("vs",curView==="sell");$("views").classList.toggle("vwl",curView==="price");setHdr();$("add").textContent="＋ New";
  const inB=curView==="binders"&&binders.some(x=>x.id===bId);
  $("hCover").style.display=inB?"":"none";$("hView").style.display=inB?"":"none";$("hVid").style.display=inB?"":"none";$("add").style.display=inB?"none":"";
 }
