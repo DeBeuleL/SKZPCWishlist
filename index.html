@@ -198,7 +198,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 .sl{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.3}
 .pl2{display:inline-block;font-weight:800;font-size:13px;margin-top:3px}.pl2.plus{color:var(--ok)}.pl2.min{color:var(--red)}
 .tag.wts{background:#b45309}.tag.sd{background:#6d28d9}
-#vSell .c.wts .tw{background:#b45309}#vSell .c.sold .ck{background:#6d28d9}
+#vSell .c.wts .tw{background:#b45309}
+#vSell .c.wts.hid .tw{background:#0003;border-color:#b45309;box-shadow:0 0 0 1px #fffa}#vSell .c.wts.hid .tw span{opacity:.55}
+#vSell .c.hid .ph img{opacity:.8}#vSell .c.sold .ck{background:#6d28d9}
 #vSell .c,#vMerch .c{user-select:auto;-webkit-user-select:auto}#vSell .c.own,#vSell .c.sold{opacity:1}
 #dlg{max-height:90vh;overflow-y:auto}
 #pv2{max-width:100%;max-height:140px;border-radius:8px;margin-top:8px;display:none}
@@ -347,7 +349,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 <dialog id="sd"><h3 id="sdt" style="margin:0">Sell</h3><div class="sub" id="sdn" style="margin-top:4px"></div>
 <label>Status</label><select id="sdS"><option value="">Not for sale</option><option value="wts">Want to sell</option><option value="sold">Have sold</option></select>
 <label>Price paid (€) — taken automatically from your wallet</label><input id="sdP" inputmode="decimal" autocomplete="off" placeholder="e.g. 12.50">
-<div id="sdAW"><label>Asking price (€) — shown on your market page</label><input id="sdA" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div>
+<div id="sdAW"><label>Asking price (€) — shown on your market page</label><input id="sdA" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"><label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px"><input type="checkbox" id="sdH" style="width:auto;margin:0"> Don't show on market</label></div>
 <div id="sdVW"><label>Sold for (€)</label><input id="sdV" inputmode="decimal" autocomplete="off" placeholder="e.g. 15"></div>
 <div class="sub" id="sdPr" style="margin-top:8px;font-weight:700"></div><div class="msg" id="sdMs"></div>
 <div class="row"><button id="sdCx" type="button">Cancel</button><button class="pri" id="sdOk" type="button">Save</button></div></dialog>
@@ -702,8 +704,8 @@ $("hMarket").onclick=openMarket;
 async function publishMarket(cloudItems,cloudAlbums,now){
  if(!isMarketOwner())return null;
  const L=[];
- for(const x of cloudItems)if(x.sell==="wts")L.push({id:x.id,name:x.name,member:x.member||"",type:"pc",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
- for(const x of cloudAlbums)if(x.sell==="wts")L.push({id:x.id,name:x.name,member:"Merch",type:"merch",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
+ for(const x of cloudItems)if(x.sell==="wts"&&!x.hide)L.push({id:x.id,name:x.name,member:x.member||"",type:"pc",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
+ for(const x of cloudAlbums)if(x.sell==="wts"&&!x.hide)L.push({id:x.id,name:x.name,member:"Merch",type:"merch",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
  const {error}=await sb.from("market_listings").upsert({user_id:currentUser.id,listings:L,updated_at:now},{onConflict:"user_id"});
  return error;
 }
@@ -1517,13 +1519,14 @@ function renderSell(){
  el.innerHTML=`<div class="grid">`+(vis.length?vis.map(({it,k})=>{
   const isS=it.sell==="sold",isW=it.sell==="wts",pr=profitOf(it);
   const tag=isS?`<span class="tag sd">SOLD</span>`:isW?`<span class="tag wts">WTS</span>`:`<span class="tag hv">HAVE</span>`;
-  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`+(isW?(typeof it.ask==="number"?` → asking ${fmtP(it.ask)}`:" → no asking price yet"):"");
-  return `<div class="c ${isS?"sold":""} ${isW?"wts":""}" data-id="${esc(it.id)}" data-k="${k}">
+  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`+(isW?(typeof it.ask==="number"?` → asking ${fmtP(it.ask)}`:" → no asking price yet")+(isH?" · hidden from market":""):"");
+  const isH=isW&&!!it.hide;
+  return `<div class="c ${isS?"sold":""} ${isW?"wts":""} ${isH?"hid":""}" data-id="${esc(it.id)}" data-k="${k}">
    <div class="pw"><button class="ph" data-a="go" type="button">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" draggable="false">`:`<div class="no">${k==="alb"?"💿":"🃏"}</div>`}</button></div>
    <button class="ck" data-a="sold" type="button" aria-label="Sold">✓</button><button class="tw" data-a="wts" type="button" aria-label="Want to sell"><span>💰</span></button>
    <div class="in"><div class="nm">${esc(it.name)}</div><div class="mb"><span class="member-name">${k==="alb"?"💿 Merch":esc(it.member)}</span>${tag}</div>
    <div class="sl">${line}</div>${pr!==null?`<div class="pl2 ${pr>=0?"plus":"min"}">${sgn(pr)}</div>`:""}
-   <div class="bar"><button data-a="e" type="button">✏️</button></div></div></div>`}).join(""):
+   <div class="bar"><button data-a="e" type="button">✏️</button>${isW?`<button data-a="hide" type="button" aria-label="${isH?"Show on market":"Hide from market"}" title="${isH?"Show on market":"Don't show on market"}">${isH?"👁":"🙈"}</button>`:""}</div></div></div>`}).join(""):
   `<div class="empty" style="grid-column:1/-1">${sQ?"No results for “"+esc(sQ)+"” 🥺":sSt==="WTS"?"Nothing marked to sell yet 💸<br>Open HAVE and tap 💰 on a card.":sSt==="SOLD"?"Nothing sold yet 💸":"Nothing here 🥺"}</div>`)+`</div>`;
 }
 $("sq").oninput=e=>{sQ=e.target.value;$("sqx").style.display=sQ?"block":"none";renderSell()};
@@ -1542,7 +1545,7 @@ function openSd(id,preset,kind){
  $("sdS").value=preset||it.sell||"";
  $("sdP").value=typeof it.price==="number"?String(it.price).replace(".",","):"";
  $("sdV").value=typeof it.soldPrice==="number"?String(it.soldPrice).replace(".",","):"";
- $("sdA").value=typeof it.ask==="number"?String(it.ask).replace(".",","):"";
+ $("sdA").value=typeof it.ask==="number"?String(it.ask).replace(".",","):"";$("sdH").checked=!!it.hide;
  $("sdMs").textContent="";sdPreview();$("sd").showModal();
  try{if(document.activeElement)document.activeElement.blur()}catch(_){}
 }
@@ -1557,7 +1560,7 @@ $("sdOk").onclick=async()=>{
  const wasSold=it.sell==="sold";
  it.price=parsePrice($("sdP").value);
  it.sell=st;
- it.ask=st==="wts"?parsePrice($("sdA").value):null;
+ it.ask=st==="wts"?parsePrice($("sdA").value):null;it.hide=st==="wts"?$("sdH").checked:false;
  const mv=()=>{if(alb)albums=albums.filter(x=>x!==it).concat(it);else items=items.filter(x=>x!==it).concat(it)};
  if(st==="sold"){it.soldPrice=got;it.owned=false;it.otw=false;mv()}
  else{it.soldPrice=null;if(wasSold){it.owned=true;mv()}}
@@ -1575,9 +1578,10 @@ $("vSell").onclick=async e=>{
  if(a==="go")openLb(it);
  else if(a==="e")openSd(it.id,undefined,kind);
  else if(a==="sold")openSd(it.id,"sold",kind);
+ else if(a==="hide"){it.hide=!it.hide;if(alb?await saveAlbums():await save())renderSell()}
  else if(a==="wts"){
   if(it.sell!=="wts"){openSd(it.id,"wts",kind);return}
-  it.sell="";it.ask=null;
+  it.sell="";it.ask=null;it.hide=false;
   if(alb?await saveAlbums():await save())renderSell();
  }
 };
