@@ -273,7 +273,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><h1>SKZ <span>PC</span> Wishlist</h1><div class="top-r"><button class="fab hb" id="hCover" type="button" style="display:none" title="Cover">🎨<em> Cover</em></button><button class="fab hb" id="hView" type="button" style="display:none" title="View binder">👁<em> View binder</em></button><button class="fab hb" id="hVid" type="button" style="display:none" title="Download binder">⬇️<em> Download</em></button><button class="fab" id="add">＋ New PC</button><button class="pfp" id="pfp" aria-label="Account and sync"><span id="pfpt">👤</span><i class="dot"></i></button></div></div></header>
+<header class="top"><div class="top-in"><h1>SKZ <span>PC</span> Wishlist</h1><div class="top-r"><button class="fab hb" id="hCover" type="button" style="display:none" title="Cover">🎨<em> Cover</em></button><button class="fab hb" id="hView" type="button" style="display:none" title="View binder">👁<em> View binder</em></button><button class="fab hb" id="hVid" type="button" style="display:none" title="Download binder">⬇️<em> Download</em></button><button class="fab hb" id="hMarket" type="button" title="Open my market page" style="display:none">🛍️<em> Market</em></button><button class="fab" id="add">＋ New PC</button><button class="pfp" id="pfp" aria-label="Account and sync"><span id="pfpt">👤</span><i class="dot"></i></button></div></div></header>
 <dialog id="acct"><button class="x" id="acctX" aria-label="Close">✕</button>
 <section class="sync-panel" aria-label="Account and sync">
  <div class="sync-title">☁️ Account &amp; sync</div>
@@ -347,6 +347,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 <dialog id="sd"><h3 id="sdt" style="margin:0">Sell</h3><div class="sub" id="sdn" style="margin-top:4px"></div>
 <label>Status</label><select id="sdS"><option value="">Not for sale</option><option value="wts">Want to sell</option><option value="sold">Have sold</option></select>
 <label>Price paid (€) — taken automatically from your wallet</label><input id="sdP" inputmode="decimal" autocomplete="off" placeholder="e.g. 12.50">
+<div id="sdAW"><label>Asking price (€) — shown on your market page</label><input id="sdA" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"></div>
 <div id="sdVW"><label>Sold for (€)</label><input id="sdV" inputmode="decimal" autocomplete="off" placeholder="e.g. 15"></div>
 <div class="sub" id="sdPr" style="margin-top:8px;font-weight:700"></div><div class="msg" id="sdMs"></div>
 <div class="row"><button id="sdCx" type="button">Cancel</button><button class="pri" id="sdOk" type="button">Save</button></div></dialog>
@@ -672,6 +673,39 @@ $("sv").onclick=async()=>{
  if(await save()){$("dlg").close();render()}
 };
 
+/* ===== MARKET (public page, only linked from this app) ===== */
+/* Put the URL of your hosted market.html here (e.g. "https://yourname.github.io/market.html"). Leave empty to be asked once. */
+const MARKET_URL="";
+/* ONLY this account sees the Market button + "Copy market link" and publishes a market page. Put YOUR login e-mail here. Empty = nobody sees it. */
+const MARKET_OWNER_EMAIL="lizadebeule@icloud.com";
+const isMarketOwner=()=>!!(currentUser&&MARKET_OWNER_EMAIL&&String(currentUser.email||"").toLowerCase()===MARKET_OWNER_EMAIL.toLowerCase());
+function updateMarketUI(){const b=$("hMarket");if(b)b.style.display=isMarketOwner()?"inline-flex":"none";const c=$("sCopy");if(c)c.style.display=isMarketOwner()?"":"none";if(typeof setHdr==="function")setHdr()}
+function marketLink(){
+ if(!currentUser){alert("Log in first (👤 top right) so your market page knows whose items to show.");return null}
+ let base=MARKET_URL||lsGet("skz-market-base")||"";
+ if(!base){
+  base=(prompt("Where is your market page hosted? Paste the URL of market.html:")||"").trim();
+  if(!base)return null;
+  if(!/^https?:\/\//i.test(base))base="https://"+base;
+  lsSet("skz-market-base",base);
+ }
+ return base.split("?")[0].split("#")[0]+"?u="+encodeURIComponent(currentUser.id);
+}
+function openMarket(){const l=marketLink();if(l)window.open(l,"_blank","noopener")}
+async function copyMarketLink(){
+ const l=marketLink();if(!l)return;
+ try{await navigator.clipboard.writeText(l);alert("Market link copied ✓")}catch(e){prompt("Copy your market link:",l)}
+}
+$("hMarket").onclick=openMarket;
+async function publishMarket(cloudItems,cloudAlbums,now){
+ if(!isMarketOwner())return null;
+ const L=[];
+ for(const x of cloudItems)if(x.sell==="wts")L.push({id:x.id,name:x.name,member:x.member||"",type:"pc",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
+ for(const x of cloudAlbums)if(x.sell==="wts")L.push({id:x.id,name:x.name,member:"Merch",type:"merch",img:x.img||"",img2:x.img2||"",ask:typeof x.ask==="number"?x.ask:null});
+ const {error}=await sb.from("market_listings").upsert({user_id:currentUser.id,listings:L,updated_at:now},{onConflict:"user_id"});
+ return error;
+}
+
 /* CLOUD SYNC — Supabase */
 const syncFlag=()=>"skz-sync-on-"+(currentUser&&currentUser.id);
 const dirtyFlag=()=>"skz-sync-dirty-"+(currentUser&&currentUser.id);
@@ -679,6 +713,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function updatePfp(){
+ try{updateMarketUI()}catch(e){}
  const b=$("pfp");if(!b)return;
  const t=$("syncStatus").textContent||"";
  $("pfpt").textContent=currentUser&&currentUser.email?currentUser.email[0].toUpperCase():"👤";
@@ -749,9 +784,11 @@ async function writeCloud(){
    delete payload[col];missing.push(col);
   }
   if(error)throw error;
+  const mErr=await publishMarket(cloudItems,cloudAlbums,now);
+  if(mErr)console.error("Market publish failed:",mErr);
   cloudUpdatedAt=now;
   lsDel(dirtyFlag());
-  setSyncStatus(missing.length?"⚠️ Cards synced, but your "+missing.join(" & ")+" were NOT saved to the cloud: the column is missing in Supabase. Run the SQL (alter table) once, then change anything to sync again.":"✓ Synced — changes are saved to your account.");
+  setSyncStatus(mErr?"⚠️ Collection synced, but your market page was NOT updated: "+(mErr.message||"table market_listings missing")+". Run the market SQL once in Supabase.":missing.length?"⚠️ Cards synced, but your "+missing.join(" & ")+" were NOT saved to the cloud: the column is missing in Supabase. Run the SQL (alter table) once, then change anything to sync again.":"✓ Synced — changes are saved to your account.");
   render();
  }catch(e){
   console.error("Cloud sync failed:",e);
@@ -1472,12 +1509,13 @@ function renderSell(){
  $("schips").querySelectorAll("[data-ss]").forEach(b=>b.onclick=()=>{sSt=sSt===b.dataset.ss?"All":b.dataset.ss;renderSell()});
  $("sbtn2").onclick=()=>{sOpen=!sOpen;$("sqw").style.display=sOpen?"block":"none";if(!sOpen&&sQ){sQ="";$("sq").value="";$("sqx").style.display="none";renderSell();setHdr();return}$("sbtn2").classList.toggle("on",sOpen||!!sQ);if(sOpen)$("sq").focus();setHdr()};
  const vis=sSt==="HAVE"?bH:sSt==="WTS"?bW:sSt==="SOLD"?bS:[...bH,...bW,...bS];
- $("stypes").innerHTML=["All","PC","Merch"].map(t=>`<button class="chip ${sType===t?"on":""}" data-sty="${t}" type="button">${t}</button>`).join("");
+ $("stypes").innerHTML=["All","PC","Merch"].map(t=>`<button class="chip ${sType===t?"on":""}" data-sty="${t}" type="button">${t}</button>`).join("")+(isMarketOwner()?`<button class="chip" id="sCopy" type="button">🔗 Copy market link</button>`:"");
+ if($("sCopy"))$("sCopy").onclick=copyMarketLink;
  $("stypes").querySelectorAll("[data-sty]").forEach(b=>b.onclick=()=>{sType=b.dataset.sty;renderSell()});
  el.innerHTML=`<div class="grid">`+(vis.length?vis.map(({it,k})=>{
   const isS=it.sell==="sold",isW=it.sell==="wts",pr=profitOf(it);
   const tag=isS?`<span class="tag sd">SOLD</span>`:isW?`<span class="tag wts">WTS</span>`:`<span class="tag hv">HAVE</span>`;
-  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`;
+  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`+(isW?(typeof it.ask==="number"?` → asking ${fmtP(it.ask)}`:" → no asking price yet"):"");
   return `<div class="c ${isS?"sold":""} ${isW?"wts":""}" data-id="${esc(it.id)}" data-k="${k}">
    <div class="pw"><button class="ph" data-a="go" type="button">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" draggable="false">`:`<div class="no">${k==="alb"?"💿":"🃏"}</div>`}</button></div>
    <button class="ck" data-a="sold" type="button" aria-label="Sold">✓</button><button class="tw" data-a="wts" type="button" aria-label="Want to sell"><span>💰</span></button>
@@ -1490,7 +1528,7 @@ $("sq").oninput=e=>{sQ=e.target.value;$("sqx").style.display=sQ?"block":"none";r
 $("sqx").onclick=()=>{sQ="";$("sq").value="";$("sqx").style.display="none";renderSell();$("sq").focus()};
 let sdId=null,sdKind="pc";
 function sdPreview(){
- const st=$("sdS").value;$("sdVW").style.display=st==="sold"?"":"none";
+ const st=$("sdS").value;$("sdVW").style.display=st==="sold"?"":"none";$("sdAW").style.display=st==="wts"?"":"none";
  const paid=parsePrice($("sdP").value),got=parsePrice($("sdV").value);
  $("sdPr").className="sub "+(st==="sold"&&paid!==null&&got!==null?(got-paid>=0?"plus":"min"):"");
  $("sdPr").textContent=st==="sold"&&paid!==null&&got!==null?"Profit / loss: "+sgn(Math.round((got-paid)*100)/100):"";
@@ -1502,10 +1540,11 @@ function openSd(id,preset,kind){
  $("sdS").value=preset||it.sell||"";
  $("sdP").value=typeof it.price==="number"?String(it.price).replace(".",","):"";
  $("sdV").value=typeof it.soldPrice==="number"?String(it.soldPrice).replace(".",","):"";
+ $("sdA").value=typeof it.ask==="number"?String(it.ask).replace(".",","):"";
  $("sdMs").textContent="";sdPreview();$("sd").showModal();
  try{if(document.activeElement)document.activeElement.blur()}catch(_){}
 }
-["sdS","sdP","sdV"].forEach(i=>$(i).addEventListener("input",sdPreview));
+["sdS","sdP","sdV","sdA"].forEach(i=>$(i).addEventListener("input",sdPreview));
 $("sdS").addEventListener("change",sdPreview);
 $("sdCx").onclick=()=>$("sd").close();
 $("sdOk").onclick=async()=>{
@@ -1516,6 +1555,7 @@ $("sdOk").onclick=async()=>{
  const wasSold=it.sell==="sold";
  it.price=parsePrice($("sdP").value);
  it.sell=st;
+ it.ask=st==="wts"?parsePrice($("sdA").value):null;
  const mv=()=>{if(alb)albums=albums.filter(x=>x!==it).concat(it);else items=items.filter(x=>x!==it).concat(it)};
  if(st==="sold"){it.soldPrice=got;it.owned=false;it.otw=false;mv()}
  else{it.soldPrice=null;if(wasSold){it.owned=true;mv()}}
@@ -1534,8 +1574,8 @@ $("vSell").onclick=async e=>{
  else if(a==="e")openSd(it.id,undefined,kind);
  else if(a==="sold")openSd(it.id,"sold",kind);
  else if(a==="wts"){
-  if(it.sell==="sold"){openSd(it.id,"wts",kind);return}
-  it.sell=it.sell==="wts"?"":"wts";
+  if(it.sell!=="wts"){openSd(it.id,"wts",kind);return}
+  it.sell="";it.ask=null;
   if(alb?await saveAlbums():await save())renderSell();
  }
 };
