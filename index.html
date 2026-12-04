@@ -199,8 +199,8 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red)}
 .pl2{display:inline-block;font-weight:800;font-size:13px;margin-top:3px}.pl2.plus{color:var(--ok)}.pl2.min{color:var(--red)}
 .tag.wts{background:#b45309}.tag.sd{background:#6d28d9}
 #vSell .c.wts .tw{background:#b45309}
-#vSell .c.wts.hid .tw{background:#0003;border-color:#b45309;box-shadow:0 0 0 1px #fffa}#vSell .c.wts.hid .tw span{opacity:.55}
-#vSell .c.hid .ph img{opacity:.8}#vSell .c.sold .ck{background:#6d28d9}
+button.tag{border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tag.wts.off{background:transparent;color:#b45309;box-shadow:inset 0 0 0 2px #b45309}#vSell .c.sold .ck{background:#6d28d9}
 #vSell .c,#vMerch .c{user-select:auto;-webkit-user-select:auto}#vSell .c.own,#vSell .c.sold{opacity:1}
 #dlg{max-height:90vh;overflow-y:auto}
 #pv2{max-width:100%;max-height:140px;border-radius:8px;margin-top:8px;display:none}
@@ -681,7 +681,7 @@ const MARKET_URL="https://sweet-muffin-bb5ce1.netlify.app/market.html";
 /* ONLY this account sees the Market button + "Copy market link" and publishes a market page. Put YOUR login e-mail here. Empty = nobody sees it. */
 const MARKET_OWNER_EMAIL="lizadebeule@icloud.com";
 const isMarketOwner=()=>!!(currentUser&&MARKET_OWNER_EMAIL&&String(currentUser.email||"").toLowerCase()===MARKET_OWNER_EMAIL.toLowerCase());
-function updateMarketUI(){const b=$("hMarket");if(b)b.style.display=isMarketOwner()?"inline-flex":"none";const c=$("sCopy");if(c)c.style.display=isMarketOwner()?"":"none";if(typeof setHdr==="function")setHdr()}
+function updateMarketUI(){const b=$("hMarket");if(b)b.style.display=isMarketOwner()?"inline-flex":"none";const c=$("sCopy");if(c)c.style.display=isMarketOwner()?"":"none";if(typeof setHdr==="function")setHdr();try{if(curView==="sell")renderSell()}catch(e){}}
 function marketLink(){
  if(!currentUser){alert("Log in first (👤 top right) so your market page knows whose items to show.");return null}
  let saved=lsGet("skz-market-base")||"";if(!/^https?:\/\/[^\/]+\./i.test(saved)){saved="";lsDel("skz-market-base")}
@@ -1517,23 +1517,22 @@ function renderSell(){
  if($("sCopy"))$("sCopy").onclick=copyMarketLink;
  $("stypes").querySelectorAll("[data-sty]").forEach(b=>b.onclick=()=>{sType=b.dataset.sty;renderSell()});
  el.innerHTML=`<div class="grid">`+(vis.length?vis.map(({it,k})=>{
-  const isS=it.sell==="sold",isW=it.sell==="wts",pr=profitOf(it);
-  const tag=isS?`<span class="tag sd">SOLD</span>`:isW?`<span class="tag wts">WTS</span>`:`<span class="tag hv">HAVE</span>`;
-  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`+(isW?(typeof it.ask==="number"?` → asking ${fmtP(it.ask)}`:" → no asking price yet")+(isH?" · hidden from market":""):"");
-  const isH=isW&&!!it.hide;
+  const isS=it.sell==="sold",isW=it.sell==="wts",isH=isW&&!!it.hide&&isMarketOwner(),pr=profitOf(it);
+  const tag=isS?`<span class="tag sd">SOLD</span>`:isW?(isMarketOwner()?`<button class="tag wts ${isH?"off":""}" data-a="hide" type="button" title="${isH?"Hidden from market — tap to show":"On market — tap to hide"}" aria-pressed="${isH?"false":"true"}">WTS</button>`:`<span class="tag wts">WTS</span>`):`<span class="tag hv">HAVE</span>`;
+  const line=isS?`Paid ${typeof it.price==="number"?fmtP(it.price):"?"} → sold ${typeof it.soldPrice==="number"?fmtP(it.soldPrice):"?"}`:`Paid ${typeof it.price==="number"?fmtP(it.price):"–"}`+(isW&&isMarketOwner()?(typeof it.ask==="number"?` → asking ${fmtP(it.ask)}`:" → no asking price yet"):"");
   return `<div class="c ${isS?"sold":""} ${isW?"wts":""} ${isH?"hid":""}" data-id="${esc(it.id)}" data-k="${k}">
    <div class="pw"><button class="ph" data-a="go" type="button">${it.img?`<img src="${it.img}" alt="${esc(it.name)}" draggable="false">`:`<div class="no">${k==="alb"?"💿":"🃏"}</div>`}</button></div>
    <button class="ck" data-a="sold" type="button" aria-label="Sold">✓</button><button class="tw" data-a="wts" type="button" aria-label="Want to sell"><span>💰</span></button>
    <div class="in"><div class="nm">${esc(it.name)}</div><div class="mb"><span class="member-name">${k==="alb"?"💿 Merch":esc(it.member)}</span>${tag}</div>
    <div class="sl">${line}</div>${pr!==null?`<div class="pl2 ${pr>=0?"plus":"min"}">${sgn(pr)}</div>`:""}
-   <div class="bar"><button data-a="e" type="button">✏️</button>${isW?`<button data-a="hide" type="button" aria-label="${isH?"Show on market":"Hide from market"}" title="${isH?"Show on market":"Don't show on market"}">${isH?"👁":"🙈"}</button>`:""}</div></div></div>`}).join(""):
+   <div class="bar"><button data-a="e" type="button">✏️</button></div></div></div>`}).join(""):
   `<div class="empty" style="grid-column:1/-1">${sQ?"No results for “"+esc(sQ)+"” 🥺":sSt==="WTS"?"Nothing marked to sell yet 💸<br>Open HAVE and tap 💰 on a card.":sSt==="SOLD"?"Nothing sold yet 💸":"Nothing here 🥺"}</div>`)+`</div>`;
 }
 $("sq").oninput=e=>{sQ=e.target.value;$("sqx").style.display=sQ?"block":"none";renderSell()};
 $("sqx").onclick=()=>{sQ="";$("sq").value="";$("sqx").style.display="none";renderSell();$("sq").focus()};
 let sdId=null,sdKind="pc";
 function sdPreview(){
- const st=$("sdS").value;$("sdVW").style.display=st==="sold"?"":"none";$("sdAW").style.display=st==="wts"?"":"none";
+ const st=$("sdS").value;$("sdVW").style.display=st==="sold"?"":"none";$("sdAW").style.display=st==="wts"&&isMarketOwner()?"":"none";
  const paid=parsePrice($("sdP").value),got=parsePrice($("sdV").value);
  $("sdPr").className="sub "+(st==="sold"&&paid!==null&&got!==null?(got-paid>=0?"plus":"min"):"");
  $("sdPr").textContent=st==="sold"&&paid!==null&&got!==null?"Profit / loss: "+sgn(Math.round((got-paid)*100)/100):"";
@@ -1560,7 +1559,7 @@ $("sdOk").onclick=async()=>{
  const wasSold=it.sell==="sold";
  it.price=parsePrice($("sdP").value);
  it.sell=st;
- it.ask=st==="wts"?parsePrice($("sdA").value):null;it.hide=st==="wts"?$("sdH").checked:false;
+ if(isMarketOwner()||st!=="wts"){it.ask=st==="wts"?parsePrice($("sdA").value):null;it.hide=st==="wts"?$("sdH").checked:false}
  const mv=()=>{if(alb)albums=albums.filter(x=>x!==it).concat(it);else items=items.filter(x=>x!==it).concat(it)};
  if(st==="sold"){it.soldPrice=got;it.owned=false;it.otw=false;mv()}
  else{it.soldPrice=null;if(wasSold){it.owned=true;mv()}}
@@ -1578,10 +1577,10 @@ $("vSell").onclick=async e=>{
  if(a==="go")openLb(it);
  else if(a==="e")openSd(it.id,undefined,kind);
  else if(a==="sold")openSd(it.id,"sold",kind);
- else if(a==="hide"){it.hide=!it.hide;if(alb?await saveAlbums():await save())renderSell()}
+ else if(a==="hide"){if(!isMarketOwner())return;it.hide=!it.hide;if(alb?await saveAlbums():await save())renderSell()}
  else if(a==="wts"){
-  if(it.sell!=="wts"){openSd(it.id,"wts",kind);return}
-  it.sell="";it.ask=null;it.hide=false;
+  if(it.sell==="sold"||(it.sell!=="wts"&&isMarketOwner())){openSd(it.id,"wts",kind);return}
+  it.sell=it.sell==="wts"?"":"wts";if(!it.sell){it.ask=null;it.hide=false}
   if(alb?await saveAlbums():await save())renderSell();
  }
 };
