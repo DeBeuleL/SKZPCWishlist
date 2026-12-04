@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKZ PC Market</title>
+<meta name="theme-color" content="#e11d3f">
+<link rel="icon" type="image/png" href="Icon.png">
+<style>
+:root{--bg:#fff5f5;--card:#fff;--ink:#1a1214;--mute:#7a6a6e;--red:#e11d3f;--line:#f1d3d8;--ok:#16a34a;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140b0d;--card:#221417;--ink:#fbeff1;--mute:#b79ba1;--line:#3a2328;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140b0d;--card:#221417;--ink:#fbeff1;--mute:#b79ba1;--line:#3a2328;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;padding-top:calc(var(--hh,64px) + 10px);padding-bottom:110px;max-width:900px;margin-inline:auto}
+h1{margin:0;font-size:22px;letter-spacing:-.5px;white-space:nowrap}h1 span{color:var(--red)}
+.top{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.top-in{max-width:900px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.chip,select.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.search{width:100%;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;margin:0 0 10px;-webkit-appearance:none;appearance:none}
+.sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:700px){body{padding-left:10px;padding-right:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+.c{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;cursor:pointer;-webkit-user-select:none;user-select:none}
+.c.in{border-color:var(--red)}
+.ph{aspect-ratio:55/85;background:linear-gradient(135deg,#e11d3f33,#00000022);width:100%;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ph .no{display:grid;place-items:center;height:100%;font-size:40px}
+.pr{position:absolute;left:8px;bottom:8px;background:var(--red);color:#fff;border-radius:99px;padding:3px 11px;font-weight:800;font-size:15px}
+.pr.q{background:#000b}
+.ck{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:#0007;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.c.in .ck{background:var(--red)}
+.inf{padding:8px}.nm{font-weight:650;font-size:14px;line-height:1.2;word-break:break-word}.mb{font-size:12px;color:var(--red);margin-top:4px}
+.zoom{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;border:0;background:#0007;color:#fff;font-size:14px;cursor:pointer;padding:0}
+.empty{text-align:center;color:var(--mute);padding:50px 10px;grid-column:1/-1}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar-in{max-width:900px;margin-inline:auto}
+.btn{width:100%;background:var(--red);color:#fff;border:0;border-radius:99px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.45}
+dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(520px,94vw);max-height:90vh}
+dialog::backdrop{background:#0008}
+.sheet{padding:16px;display:flex;flex-direction:column;max-height:90vh}
+.sheet h2{margin:0 0 2px;font-size:20px}
+.lines{overflow:auto;margin:10px 0;flex:1}
+.ln{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ln img{width:44px;height:68px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--line)}
+.ln .t{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.2}.ln .t small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.ln b{white-space:nowrap}
+.ln .x{border:0;background:var(--line);color:var(--ink);border-radius:50%;width:26px;height:26px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:10px 0}
+.row{display:flex;gap:8px}.row button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer;font-family:inherit}
+.row .pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+#lb img{width:100%;display:block;max-height:80vh;object-fit:contain;background:#000}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><h1>SKZ <span>PC</span> Market</h1><button class="chip" id="refresh" type="button" title="Refresh">↻ Refresh</button></div></header>
+
+<div id="app">
+ <div class="sub" id="info">Tap cards to add them to your basket, then screenshot it and send it to me 💌</div>
+ <input id="q" class="search" type="search" placeholder="Search member, unit or title…" autocomplete="off">
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<div class="bar"><div class="bar-in"><button class="btn" id="open" type="button" disabled>🛒 Basket</button></div></div>
+
+<dialog id="bk"><div class="sheet">
+ <h2>My basket</h2><div class="sub" id="bsub"></div>
+ <div class="lines" id="lines"></div>
+ <div class="tot"><span>Total</span><span id="tot"></span></div>
+ <div class="sub">📸 Take a screenshot of this basket and send it to me on Vinted.</div>
+ <div class="row"><button id="clear" type="button">Empty</button><button class="pri" id="close" type="button">Keep browsing</button></div>
+</div></dialog>
+
+<dialog id="lb"><div class="sheet" style="padding:0"><img id="lbi" alt=""><div class="row" style="padding:10px"><button id="lbx" type="button">Close</button></div></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Same project as your wishlist app (anon/public key only — safe to be public). */
+const SUPABASE_URL="https://vyprzgvbnwcpldeutbkf.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_FjfRERwPSteM6Cgh04a-Rg_Da-92sy3";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>"€"+(Math.round(n*100)%100===0?String(Math.round(n)):n.toFixed(2).replace(".",","));
+const norm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const uid=new URLSearchParams(location.search).get("u")||"";
+const CK="skz-market-basket-"+uid;
+let listings=[],basket=new Set(),fMem="All",fType="All",q="";
+try{basket=new Set(JSON.parse(localStorage.getItem(CK)||"[]"))}catch(e){}
+const saveB=()=>{try{localStorage.setItem(CK,JSON.stringify([...basket]))}catch(e){}};
+const MEM=["OT8","Bang Chan","Lee Know","Changbin","Hyunjin","Han","Felix","Seungmin","I.N","Units","Group"];
+
+async function load(){
+ if(!uid){$("grid").innerHTML='<div class="empty">This link is missing the seller id 🥺<br>Ask the seller for their market link.</div>';return}
+ $("info").textContent="Loading…";
+ try{
+  const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await sb.from("market_listings").select("listings,updated_at").eq("user_id",uid).maybeSingle();
+  if(error)throw error;
+  listings=data&&Array.isArray(data.listings)?data.listings:[];
+  const ids=new Set(listings.map(x=>x.id));
+  basket=new Set([...basket].filter(i=>ids.has(i)));saveB();
+  $("info").textContent=listings.length?"Tap cards to add them to your basket, then screenshot it and send it to me 💌":"";
+ }catch(e){
+  console.error(e);listings=[];
+  $("info").textContent="Could not load the market: "+(e.message||"check your connection.");
+ }
+ render();
+}
+const vis=()=>listings.filter(x=>(fType==="All"||x.type===fType)&&(fMem==="All"||x.member===fMem)&&(!q||norm(x.name+" "+x.member).includes(norm(q))));
+function render(){
+ const mems=MEM.filter(m=>listings.some(x=>x.member===m));
+ const hasM=listings.some(x=>x.type==="merch");
+ $("chips").innerHTML=`<button class="chip ${fMem==="All"&&fType==="All"?"on":""}" data-all="1" type="button">All · ${listings.length}</button>`+
+  (listings.some(x=>x.type==="pc")?`<select class="chip ${fMem!=="All"?"on":""}" id="mem"><option value="All">Member</option>${mems.map(m=>`<option value="${esc(m)}" ${fMem===m?"selected":""}>${esc(m)} · ${listings.filter(x=>x.member===m).length}</option>`).join("")}</select>`:"")+
+  (hasM?`<button class="chip ${fType==="merch"?"on":""}" data-t="merch" type="button">💿 Merch</button>`:"")+
+  `<button class="chip ${fType==="pc"?"on":""}" data-t="pc" type="button">🃏 PCs</button>`;
+ const v=vis();
+ $("grid").innerHTML=v.length?v.map(x=>{
+  const inB=basket.has(x.id),has=typeof x.ask==="number";
+  return `<div class="c ${inB?"in":""}" data-id="${esc(x.id)}"><div class="ph">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.name)}" loading="lazy">`:`<div class="no">${x.type==="merch"?"💿":"🃏"}</div>`}
+  <button class="zoom" data-z="1" type="button" aria-label="Zoom">🔍</button><div class="ck">${inB?"✓":"+"}</div>
+  <div class="pr ${has?"":"q"}">${has?fmt(x.ask):"Ask me"}</div></div>
+  <div class="inf"><div class="nm">${esc(x.name)}</div><div class="mb">${esc(x.member)}</div></div></div>`}).join(""):
+  `<div class="empty">${listings.length?"No results 🥺":"Nothing for sale right now 💸<br>Check back soon!"}</div>`;
+ const n=basket.size,sum=total();
+ $("open").disabled=!n;
+ $("open").textContent=n?`🛒 Basket · ${n} item${n>1?"s":""} · ${fmt(sum.t)}${sum.u?" + ?":""}`:"🛒 Basket is empty";
+ const m=$("mem");if(m)m.onchange=e=>{fMem=e.target.value;render()};
+}
+function total(){let t=0,u=0;for(const x of listings)if(basket.has(x.id)){if(typeof x.ask==="number")t+=x.ask;else u++}return{t:Math.round(t*100)/100,u}}
+$("chips").onclick=e=>{
+ const a=e.target.closest("[data-all]"),t=e.target.closest("[data-t]");
+ if(a){fMem="All";fType="All";render()}
+ else if(t){fType=fType===t.dataset.t?"All":t.dataset.t;render()}
+};
+$("q").oninput=e=>{q=e.target.value;render()};
+$("grid").onclick=e=>{
+ const c=e.target.closest(".c");if(!c)return;
+ const it=listings.find(x=>x.id===c.dataset.id);if(!it)return;
+ if(e.target.closest("[data-z]")){$("lbi").src=it.img||"";if(it.img)$("lb").showModal();return}
+ basket.has(it.id)?basket.delete(it.id):basket.add(it.id);saveB();render();
+};
+function drawBasket(){
+ const L=listings.filter(x=>basket.has(x.id)),s=total();
+ $("lines").innerHTML=L.length?L.map(x=>`<div class="ln">${x.img?`<img src="${esc(x.img)}" alt="">`:`<img alt="">`}<div class="t">${esc(x.name)}<small>${esc(x.member)}</small></div><b>${typeof x.ask==="number"?fmt(x.ask):"Ask"}</b><button class="x" data-rm="${esc(x.id)}" type="button" aria-label="Remove">✕</button></div>`).join(""):'<div class="sub">Your basket is empty.</div>';
+ $("tot").textContent=fmt(s.t)+(s.u?" + ?":"");
+ $("bsub").textContent=L.length+" item"+(L.length===1?"":"s");
+}
+$("open").onclick=()=>{drawBasket();$("bk").showModal()};
+$("lines").onclick=e=>{const r=e.target.closest("[data-rm]");if(!r)return;basket.delete(r.dataset.rm);saveB();render();drawBasket();if(!basket.size)$("bk").close()};
+$("clear").onclick=()=>{basket.clear();saveB();render();$("bk").close()};
+$("close").onclick=()=>$("bk").close();
+$("lbx").onclick=()=>$("lb").close();
+$("refresh").onclick=load;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+load();
+</script>
+</body>
+</html>
